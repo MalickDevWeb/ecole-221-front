@@ -167,7 +167,7 @@ export function StudentSchedulePage() {
       <div className="md:hidden space-y-6 mb-8">
         <div className="flex items-center justify-between">
           <h3 className="font-title-lg text-lg font-bold">Planning de la semaine</h3>
-          <select className="bg-surface-container-low border border-neutral-gray-200 rounded-lg px-3 py-1.5 text-label-md font-bold outline-none">
+          <select aria-label="Choisir un jour" className="bg-surface-container-low border border-neutral-gray-200 rounded-lg px-3 py-1.5 text-label-md font-bold outline-none">
             <option>Lundi 23 Oct</option>
             <option>Mardi 24 Oct</option>
             <option>Mercredi 25 Oct</option>
