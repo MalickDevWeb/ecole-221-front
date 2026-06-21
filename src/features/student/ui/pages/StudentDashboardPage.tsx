@@ -7,7 +7,7 @@ export function StudentDashboardPage() {
   else if (currentHour >= 12 && currentHour < 18) welcomeMessage = "Bon après-midi, Abdoulaye !";
 
   return (
-    <div className="p-8 max-w-[1280px] mx-auto w-full flex-grow animate-fade-in">
+    <div className="p-4 md:p-8 max-w-[1280px] mx-auto w-full flex-grow animate-fade-in">
       {/* Welcome Header */}
       <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>

@@ -2,7 +2,7 @@ import React from 'react';
 
 export function StudentHomeworksPage() {
   return (
-    <section className="max-w-[1280px] mx-auto px-8 py-8 animate-fade-in">
+    <section className="max-w-[1280px] mx-auto p-4 md:p-8 animate-fade-in">
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>

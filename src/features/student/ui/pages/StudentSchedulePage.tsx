@@ -2,7 +2,7 @@ import React from 'react';
 
 export function StudentSchedulePage() {
   return (
-    <div className="flex-1 p-8 bg-white animate-fade-in">
+    <div className="flex-1 p-4 md:p-8 bg-white animate-fade-in max-w-[1280px] mx-auto w-full">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>

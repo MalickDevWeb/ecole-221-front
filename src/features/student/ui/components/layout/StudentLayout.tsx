@@ -72,20 +72,25 @@ export function StudentLayout() {
       <div className="flex-1 md:ml-64 bg-background min-h-screen pb-20 md:pb-0 flex flex-col">
         {/* Top Navigation Bar */}
         <header className="w-full top-0 sticky z-40 bg-surface border-b border-neutral-gray-200">
-          <div className="flex justify-between items-center px-8 max-w-[1280px] mx-auto h-16">
-            <div className="flex items-center gap-8">
-              <span className="font-headline-md text-headline-md font-bold text-primary">École 221</span>
+          <div className="flex justify-between items-center px-4 md:px-8 max-w-[1280px] mx-auto h-16">
+            <div className="flex items-center gap-4 md:gap-8">
+              <div className="flex items-center gap-4 md:hidden">
+                <span translate="no" className="material-symbols-outlined text-primary cursor-pointer">menu</span>
+                <span className="font-headline-md text-headline-md font-bold text-primary">École 221</span>
+              </div>
+              <span className="hidden md:block font-headline-md text-headline-md font-bold text-primary">École 221</span>
+              
               <nav className="hidden lg:flex items-center gap-6">
                 <NavLink to={ROUTES.student.dashboard} className={({isActive}) => isActive ? "text-primary border-b-2 border-primary font-bold pb-1 font-body-md" : "text-secondary hover:text-primary font-body-md transition-colors"}>Dashboard</NavLink>
-                <NavLink to="/etudiant/cours" className={({isActive}) => isActive ? "text-primary border-b-2 border-primary font-bold pb-1 font-body-md" : "text-secondary hover:text-primary font-body-md transition-colors"}>Courses</NavLink>
-                <NavLink to="/etudiant/planning" className={({isActive}) => isActive ? "text-primary border-b-2 border-primary font-bold pb-1 font-body-md" : "text-secondary hover:text-primary font-body-md transition-colors"}>Schedule</NavLink>
-                <NavLink to="/etudiant/devoirs" className={({isActive}) => isActive ? "text-primary border-b-2 border-primary font-bold pb-1 font-body-md" : "text-secondary hover:text-primary font-body-md transition-colors"}>Homework</NavLink>
+                <NavLink to={ROUTES.student.cours} className={({isActive}) => isActive ? "text-primary border-b-2 border-primary font-bold pb-1 font-body-md" : "text-secondary hover:text-primary font-body-md transition-colors"}>Courses</NavLink>
+                <NavLink to={ROUTES.student.planning} className={({isActive}) => isActive ? "text-primary border-b-2 border-primary font-bold pb-1 font-body-md" : "text-secondary hover:text-primary font-body-md transition-colors"}>Schedule</NavLink>
+                <NavLink to={ROUTES.student.devoirs} className={({isActive}) => isActive ? "text-primary border-b-2 border-primary font-bold pb-1 font-body-md" : "text-secondary hover:text-primary font-body-md transition-colors"}>Homework</NavLink>
               </nav>
             </div>
             <div className="flex items-center gap-4">
               <div className="relative hidden sm:block">
                 <span translate="no" className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-gray-600">search</span>
-                <input className="pl-10 pr-4 py-2 bg-surface-container-low border border-neutral-gray-200 rounded-lg text-body-md focus:ring-primary focus:border-primary outline-none transition-all w-64" placeholder="Rechercher..." type="text" />
+                <input className="pl-10 pr-4 py-2 bg-surface-container-low border border-neutral-gray-200 rounded-lg text-body-md focus:ring-primary focus:border-primary outline-none transition-all w-48 md:w-64" placeholder="Rechercher..." type="text" />
               </div>
               <button className="material-symbols-outlined text-secondary hover:bg-brand-red-light p-2 rounded-full transition-colors active:scale-95">notifications</button>
               <div className="h-8 w-8 rounded-full bg-primary overflow-hidden">
@@ -116,22 +121,22 @@ export function StudentLayout() {
       </div>
 
       {/* Mobile Navigation Shell */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-neutral-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] flex justify-around items-center h-16 px-4 z-[60]">
-        <NavLink to={ROUTES.student.dashboard} className={({isActive}) => `flex flex-col items-center ${isActive ? 'text-primary font-bold' : 'text-secondary'}`}>
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-neutral-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] flex justify-around items-center h-16 px-2 pb-safe z-[60]">
+        <NavLink to={ROUTES.student.dashboard} className={({isActive}) => `flex flex-col items-center justify-center rounded-xl px-3 py-1 scale-95 transition-transform duration-150 ${isActive ? 'bg-primary-container text-on-primary-container' : 'text-neutral-gray-600 hover:text-primary'}`}>
           <span translate="no" className="material-symbols-outlined">dashboard</span>
-          <span className="text-[10px]">Home</span>
+          <span className="text-[10px] font-label-md">Home</span>
         </NavLink>
-        <NavLink to="/etudiant/cours" className={({isActive}) => `flex flex-col items-center ${isActive ? 'text-primary font-bold' : 'text-secondary'}`}>
+        <NavLink to={ROUTES.student.cours} className={({isActive}) => `flex flex-col items-center justify-center rounded-xl px-3 py-1 scale-95 transition-transform duration-150 ${isActive ? 'bg-primary-container text-on-primary-container' : 'text-neutral-gray-600 hover:text-primary'}`}>
           <span translate="no" className="material-symbols-outlined">school</span>
-          <span className="text-[10px]">Courses</span>
+          <span className="text-[10px] font-label-md">Courses</span>
         </NavLink>
-        <NavLink to="/etudiant/planning" className={({isActive}) => `flex flex-col items-center ${isActive ? 'text-primary font-bold' : 'text-secondary'}`}>
+        <NavLink to={ROUTES.student.planning} className={({isActive}) => `flex flex-col items-center justify-center rounded-xl px-3 py-1 scale-95 transition-transform duration-150 ${isActive ? 'bg-primary-container text-on-primary-container' : 'text-neutral-gray-600 hover:text-primary'}`}>
           <span translate="no" className="material-symbols-outlined">calendar_today</span>
-          <span className="text-[10px]">Schedule</span>
+          <span className="text-[10px] font-label-md">Schedule</span>
         </NavLink>
-        <NavLink to="/etudiant/devoirs" className={({isActive}) => `flex flex-col items-center ${isActive ? 'text-primary font-bold' : 'text-secondary'}`}>
+        <NavLink to={ROUTES.student.devoirs} className={({isActive}) => `flex flex-col items-center justify-center rounded-xl px-3 py-1 scale-95 transition-transform duration-150 ${isActive ? 'bg-primary-container text-on-primary-container' : 'text-neutral-gray-600 hover:text-primary'}`}>
           <span translate="no" className="material-symbols-outlined">assignment</span>
-          <span className="text-[10px]">Devoirs</span>
+          <span className="text-[10px] font-label-md">Devoirs</span>
         </NavLink>
       </nav>
     </div>
