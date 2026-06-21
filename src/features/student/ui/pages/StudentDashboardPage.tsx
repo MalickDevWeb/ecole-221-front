@@ -11,18 +11,21 @@ export function StudentDashboardPage() {
       {/* Welcome Header */}
       <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h2 className="font-headline-lg text-headline-lg text-on-surface">{welcomeMessage}</h2>
-          <p className="font-body-lg text-body-lg text-secondary">Voici un aperçu de votre progression académique aujourd'hui.</p>
+          <h2 className="font-headline-lg text-4xl text-on-surface font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-brand-red-deep">{welcomeMessage}</h2>
+          <p className="font-body-lg text-body-lg text-neutral-gray-600 mt-2">Voici un aperçu de votre progression académique et de vos examens prévus aujourd'hui.</p>
         </div>
-        <div className="flex gap-3">
-          <div className="bg-surface-container-high px-4 py-2 rounded-lg flex items-center gap-2">
-            <span translate="no" className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>workspace_premium</span>
-            <span className="font-label-md text-label-md font-bold">GPA: 3.8 / 4.0</span>
+        <div className="flex flex-wrap gap-3">
+          <div className="bg-white px-5 py-2.5 rounded-xl shadow-sm border border-neutral-gray-200 flex items-center gap-3 hover:shadow-md transition-shadow">
+            <span translate="no" className="material-symbols-outlined text-primary text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>workspace_premium</span>
+            <div className="flex flex-col">
+              <span className="text-[10px] uppercase font-bold text-neutral-gray-600 tracking-wider">GPA Actuel</span>
+              <span className="font-label-md text-label-md font-bold text-on-surface">3.8 / 4.0</span>
+            </div>
           </div>
-          <div className="bg-success-green/10 text-success-green px-4 py-2 rounded-lg flex items-center gap-2 border border-success-green/20">
+          <button className="bg-gradient-to-r from-success-green to-emerald-600 text-white px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2">
             <span translate="no" className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>trending_up</span>
             <span className="font-label-md text-label-md font-bold">+5% ce mois</span>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -85,38 +88,53 @@ export function StudentDashboardPage() {
           </div>
         </section>
 
-        {/* Grade Progress Widget (Span 4) */}
-        <section className="col-span-12 lg:col-span-4 bg-white/80 backdrop-blur-md border border-neutral-gray-200 rounded-xl p-6 shadow-sm h-[400px] flex flex-col">
-          <h3 className="font-title-lg text-title-lg flex items-center gap-2 mb-4">
-            <span translate="no" className="material-symbols-outlined text-primary">analytics</span>
-            Courbe de Progression
-          </h3>
-          <div className="flex-grow flex items-end justify-between px-2 pt-8">
-            {/* Simplified Grade Chart */}
-            <div className="w-8 bg-neutral-gray-200 rounded-t h-3/4 hover:bg-primary transition-colors relative group">
-              <span className="absolute -top-6 left-1/2 -translate-x-1/2 font-label-md opacity-0 group-hover:opacity-100 transition-opacity">14</span>
+        {/* Exam / AI Proctoring Widget (Span 4) */}
+        <section className="col-span-12 lg:col-span-4 bg-gradient-to-br from-surface to-brand-red-light border-2 border-primary/20 rounded-2xl p-6 shadow-lg h-[400px] flex flex-col relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
+          
+          <div className="flex justify-between items-start mb-4">
+            <h3 className="font-title-lg text-title-lg font-bold flex items-center gap-2">
+              <span translate="no" className="material-symbols-outlined text-primary">record_voice_over</span>
+              Examen en direct
+            </h3>
+            <span className="animate-pulse flex h-3 w-3 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-error"></span>
+            </span>
+          </div>
+
+          <div className="flex-grow flex flex-col justify-center space-y-4">
+            <div className="text-center">
+              <h4 className="text-2xl font-black text-on-surface mb-1">Architecture Réseau</h4>
+              <p className="text-primary font-bold text-label-md">Examen Final - Semestre 2</p>
             </div>
-            <div className="w-8 bg-neutral-gray-200 rounded-t h-4/5 hover:bg-primary transition-colors relative group">
-              <span className="absolute -top-6 left-1/2 -translate-x-1/2 font-label-md opacity-0 group-hover:opacity-100 transition-opacity">15.5</span>
-            </div>
-            <div className="w-8 bg-neutral-gray-200 rounded-t h-[90%] hover:bg-primary transition-colors relative group">
-              <span className="absolute -top-6 left-1/2 -translate-x-1/2 font-label-md opacity-0 group-hover:opacity-100 transition-opacity">17</span>
-            </div>
-            <div className="w-8 bg-neutral-gray-200 rounded-t h-2/3 hover:bg-primary transition-colors relative group">
-              <span className="absolute -top-6 left-1/2 -translate-x-1/2 font-label-md opacity-0 group-hover:opacity-100 transition-opacity">13</span>
-            </div>
-            <div className="w-8 bg-primary rounded-t h-full relative group">
-              <span className="absolute -top-6 left-1/2 -translate-x-1/2 font-label-md font-bold text-primary">18.5</span>
+            
+            <div className="bg-white/60 backdrop-blur-md rounded-xl p-4 border border-white space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-label-md text-secondary font-bold">Durée</span>
+                <span className="font-bold">02:00:00</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-label-md text-secondary font-bold">Surveillance</span>
+                <span className="flex items-center gap-1 text-success-green font-bold text-label-md">
+                  <span translate="no" className="material-symbols-outlined text-[16px]">visibility</span>
+                  IA Active
+                </span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-label-md text-secondary font-bold">Caméra/Micro</span>
+                <span className="flex items-center gap-1 text-success-green font-bold text-label-md">
+                  <span translate="no" className="material-symbols-outlined text-[16px]">check_circle</span>
+                  Requis
+                </span>
+              </div>
             </div>
           </div>
-          <div className="flex justify-between mt-4 text-secondary font-label-md text-label-md border-t pt-4">
-            <span>Jan</span>
-            <span>Fév</span>
-            <span>Mar</span>
-            <span>Avr</span>
-            <span>Mai</span>
-          </div>
-          <p className="mt-4 text-center font-label-md text-label-md text-on-surface-variant italic">Moyenne actuelle de la classe: 14.2</p>
+
+          <button className="w-full mt-4 bg-primary text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-brand-red-deep hover:shadow-lg transition-all active:scale-95">
+            <span translate="no" className="material-symbols-outlined">play_circle</span>
+            Démarrer l'examen
+          </button>
         </section>
 
         {/* Favorite Courses Widget (Span 8) */}

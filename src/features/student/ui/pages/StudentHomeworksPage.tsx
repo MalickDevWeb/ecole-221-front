@@ -6,7 +6,7 @@ export function StudentHomeworksPage() {
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <h2 className="font-headline-lg text-[32px] text-on-surface font-bold">Gestion des Travaux Académiques</h2>
+          <h2 className="font-headline-lg text-4xl text-on-surface font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-brand-red-deep">Gestion des Travaux</h2>
           <p className="text-on-surface-variant font-body-lg max-w-2xl mt-2">Gérez vos soumissions, suivez vos échéances et optimisez votre temps avec l'analyse prédictive IA.</p>
         </div>
         <div className="flex items-center gap-3">
@@ -18,7 +18,7 @@ export function StudentHomeworksPage() {
               <span translate="no" className="material-symbols-outlined">format_list_bulleted</span>
             </button>
           </div>
-          <button className="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md flex items-center gap-2 hover:bg-brand-red-deep transition-colors active:scale-95 shadow-sm font-bold">
+          <button className="bg-gradient-to-r from-primary to-brand-red-deep text-white px-6 py-2.5 rounded-xl font-label-md flex items-center gap-2 hover:shadow-lg transition-all active:scale-95 shadow-md font-bold">
             <span translate="no" className="material-symbols-outlined text-sm">add</span>
             Nouvelle Soumission
           </button>

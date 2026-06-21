@@ -20,13 +20,19 @@ export function StudentGradesPage() {
       {/* Header & Action Row */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <h1 className="font-headline-lg text-[32px] text-on-surface font-bold">Résultats Académiques</h1>
-          <p className="text-secondary font-body-md text-body-md mt-1">Semestre 2 — Ingénierie Logicielle & Innovation</p>
+          <h1 className="font-headline-lg text-4xl text-on-surface font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-brand-red-deep">Résultats Académiques</h1>
+          <p className="text-secondary font-body-md text-body-md mt-2">Semestre 2 — Ingénierie Logicielle & Innovation</p>
         </div>
-        <button className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-lg font-title-lg text-lg hover:bg-brand-red-deep transition-all active:scale-95 shadow-sm font-bold">
-          <span translate="no" className="material-symbols-outlined">download</span>
-          Télécharger le relevé officiel
-        </button>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <button className="flex items-center justify-center gap-2 bg-white text-primary border border-primary px-6 py-3 rounded-xl font-title-lg text-lg hover:bg-brand-red-light transition-all shadow-sm font-bold w-full sm:w-auto">
+            <span translate="no" className="material-symbols-outlined">report_problem</span>
+            Réclamation
+          </button>
+          <button className="flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-brand-red-deep text-white px-6 py-3 rounded-xl font-title-lg text-lg hover:shadow-lg transition-all shadow-sm font-bold w-full sm:w-auto">
+            <span translate="no" className="material-symbols-outlined">download</span>
+            Télécharger le relevé
+          </button>
+        </div>
       </div>
 
       {/* Bento Grid Analytics */}
@@ -139,12 +145,13 @@ export function StudentGradesPage() {
                 <th className="px-6 py-4 font-label-md text-label-md opacity-50 uppercase tracking-wider">Crédits</th>
                 <th className="px-6 py-4 font-label-md text-label-md opacity-50 uppercase tracking-wider">Note Finale</th>
                 <th className="px-6 py-4 font-label-md text-label-md opacity-50 uppercase tracking-wider">Moy. Promo</th>
-                <th className="px-6 py-4 font-label-md text-label-md opacity-50 uppercase tracking-wider text-right">Statut</th>
+                <th className="px-6 py-4 font-label-md text-label-md opacity-50 uppercase tracking-wider text-center">Statut</th>
+                <th className="px-6 py-4 font-label-md text-label-md opacity-50 uppercase tracking-wider text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-gray-200">
               {grades.map((g) => (
-                <tr key={g.module} className="hover:bg-brand-red-light transition-colors cursor-pointer">
+                <tr key={g.module} className="hover:bg-brand-red-light transition-colors group">
                   <td className="px-6 py-4">
                     <div className="flex flex-col">
                       <span className="font-bold text-on-surface">{g.module}</span>
@@ -154,8 +161,14 @@ export function StudentGradesPage() {
                   <td className="px-6 py-4 text-on-surface font-bold">{g.ects} ECTS</td>
                   <td className="px-6 py-4"><span className="font-bold text-primary">{g.note.toFixed(2)}</span></td>
                   <td className="px-6 py-4 text-secondary font-bold">{g.moyPromo.toFixed(2)}</td>
+                  <td className="px-6 py-4 text-center">
+                    <span className="bg-success-green/10 text-success-green border border-success-green/20 px-3 py-1 rounded-full font-label-md text-[10px] uppercase font-bold">Validé</span>
+                  </td>
                   <td className="px-6 py-4 text-right">
-                    <span className="bg-green-100 text-success-green px-2 py-1 rounded-full font-label-md text-[10px] uppercase font-bold">Validé</span>
+                    <button className="text-secondary hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity font-bold text-label-md flex items-center justify-end gap-1 ml-auto" title="Demander une révision">
+                      <span translate="no" className="material-symbols-outlined text-[18px]">rate_review</span>
+                      Révision
+                    </button>
                   </td>
                 </tr>
               ))}

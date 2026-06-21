@@ -6,7 +6,7 @@ export function StudentLayout() {
   return (
     <div className="bg-surface text-on-surface font-body-md min-h-screen flex">
       {/* Side Navigation Shell */}
-      <aside className="hidden md:flex flex-col h-screen py-8 px-4 gap-4 bg-surface-container-low border-r border-neutral-gray-200 w-64 fixed left-0 top-0 z-50">
+      <aside className="hidden md:flex flex-col h-screen py-8 px-4 gap-4 bg-[#fff8f7] border-r border-neutral-gray-200 w-64 fixed left-0 top-0 z-50">
         <div className="mb-6 px-2">
           <h1 className="font-slogan-accent text-slogan-accent text-brand-red-deep tracking-widest uppercase">Student Portal</h1>
           <p className="text-secondary font-label-md">Academic Year 2023-24</p>
@@ -15,35 +15,35 @@ export function StudentLayout() {
         <nav className="flex flex-col gap-1 flex-grow">
           <NavLink 
             to={ROUTES.student.dashboard} 
-            className={({ isActive }) => `flex items-center gap-3 px-3 py-2 font-label-md text-label-md rounded-lg transition-transform ${isActive ? 'bg-primary-container text-on-primary-container font-bold' : 'text-secondary hover:bg-secondary-container/50 hover:translate-x-1'}`}
+            className={({ isActive }) => `flex items-center gap-3 px-4 py-3 font-label-md text-[14px] rounded-xl transition-all duration-200 ${isActive ? 'bg-primary text-white shadow-md font-bold' : 'text-neutral-gray-600 hover:bg-white hover:shadow-sm hover:text-primary'}`}
           >
             <span translate="no" className="material-symbols-outlined">dashboard</span>
             Dashboard
           </NavLink>
           <NavLink 
             to={ROUTES.student.cours} 
-            className={({ isActive }) => `flex items-center gap-3 px-3 py-2 font-label-md text-label-md rounded-lg transition-transform ${isActive ? 'bg-primary-container text-on-primary-container font-bold' : 'text-secondary hover:bg-secondary-container/50 hover:translate-x-1'}`}
+            className={({ isActive }) => `flex items-center gap-3 px-4 py-3 font-label-md text-[14px] rounded-xl transition-all duration-200 ${isActive ? 'bg-primary text-white shadow-md font-bold' : 'text-neutral-gray-600 hover:bg-white hover:shadow-sm hover:text-primary'}`}
           >
             <span translate="no" className="material-symbols-outlined">school</span>
             My Courses
           </NavLink>
           <NavLink 
             to={ROUTES.student.planning} 
-            className={({ isActive }) => `flex items-center gap-3 px-3 py-2 font-label-md text-label-md rounded-lg transition-transform ${isActive ? 'bg-primary-container text-on-primary-container font-bold' : 'text-secondary hover:bg-secondary-container/50 hover:translate-x-1'}`}
+            className={({ isActive }) => `flex items-center gap-3 px-4 py-3 font-label-md text-[14px] rounded-xl transition-all duration-200 ${isActive ? 'bg-primary text-white shadow-md font-bold' : 'text-neutral-gray-600 hover:bg-white hover:shadow-sm hover:text-primary'}`}
           >
             <span translate="no" className="material-symbols-outlined">calendar_today</span>
             Schedule
           </NavLink>
           <NavLink 
             to={ROUTES.student.devoirs} 
-            className={({ isActive }) => `flex items-center gap-3 px-3 py-2 font-label-md text-label-md rounded-lg transition-transform ${isActive ? 'bg-primary-container text-on-primary-container font-bold' : 'text-secondary hover:bg-secondary-container/50 hover:translate-x-1'}`}
+            className={({ isActive }) => `flex items-center gap-3 px-4 py-3 font-label-md text-[14px] rounded-xl transition-all duration-200 ${isActive ? 'bg-primary text-white shadow-md font-bold' : 'text-neutral-gray-600 hover:bg-white hover:shadow-sm hover:text-primary'}`}
           >
             <span translate="no" className="material-symbols-outlined">assignment</span>
             Homework
           </NavLink>
           <NavLink 
             to={ROUTES.student.notes} 
-            className={({ isActive }) => `flex items-center gap-3 px-3 py-2 font-label-md text-label-md rounded-lg transition-transform ${isActive ? 'bg-primary-container text-on-primary-container font-bold' : 'text-secondary hover:bg-secondary-container/50 hover:translate-x-1'}`}
+            className={({ isActive }) => `flex items-center gap-3 px-4 py-3 font-label-md text-[14px] rounded-xl transition-all duration-200 ${isActive ? 'bg-primary text-white shadow-md font-bold' : 'text-neutral-gray-600 hover:bg-white hover:shadow-sm hover:text-primary'}`}
           >
             <span translate="no" className="material-symbols-outlined">grade</span>
             Grades
@@ -51,7 +51,7 @@ export function StudentLayout() {
         </nav>
         
         <div className="mt-auto space-y-2">
-          <button className="w-full flex items-center justify-center gap-2 py-3 bg-brand-red-deep text-white rounded-lg font-label-md text-label-md active:opacity-80 transition-opacity">
+          <button className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-white rounded-xl font-label-md text-[14px] hover:bg-brand-red-deep hover:shadow-lg transition-all shadow-md font-bold">
             <span translate="no" className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>smart_toy</span>
             AI Tutor Assistant
           </button>

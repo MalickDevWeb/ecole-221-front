@@ -6,8 +6,8 @@ export function StudentCoursesPage() {
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
-          <h1 className="font-headline-lg text-[32px] text-on-surface mb-2 font-bold">Catalogue des Cours</h1>
-          <p className="text-body-lg font-body-lg text-neutral-gray-600">Gérez votre parcours académique et explorez de nouvelles spécialités.</p>
+          <h1 className="font-headline-lg text-4xl text-on-surface mb-2 font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-brand-red-deep">Catalogue des Cours</h1>
+          <p className="text-body-lg font-body-lg text-neutral-gray-600 mt-2">Gérez votre parcours académique, explorez de nouvelles spécialités et participez à vos classes virtuelles.</p>
         </div>
         <div className="flex flex-col sm:flex-row gap-4 items-center w-full md:w-auto">
           <div className="relative w-full sm:w-64">
@@ -63,7 +63,10 @@ export function StudentCoursesPage() {
                       <div className="w-6 h-6 rounded-full border-2 border-white bg-secondary-container"></div>
                       <div className="w-6 h-6 rounded-full border-2 border-white bg-secondary-container flex items-center justify-center text-[8px] font-bold">+12</div>
                     </div>
-                    <span className="text-primary font-bold text-label-md hover:underline">[ Voir Plus ]</span>
+                    <button className="flex items-center gap-1 bg-gradient-to-r from-primary to-brand-red-deep text-white px-3 py-1.5 rounded-lg text-label-md font-bold shadow-md hover:shadow-lg transition-shadow active:scale-95">
+                      <span translate="no" className="material-symbols-outlined text-[14px]">videocam</span>
+                      Rejoindre le Live
+                    </button>
                   </div>
                 </div>
               </div>

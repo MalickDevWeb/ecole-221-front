@@ -6,8 +6,8 @@ export function StudentSchedulePage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <h1 className="font-headline-lg text-[32px] text-primary font-bold">Emploi du temps hebdomadaire</h1>
-          <p className="text-secondary font-body-md text-body-md">Semaine du 23 au 27 Octobre 2023 • Semestre 1</p>
+          <h2 className="font-headline-lg text-4xl text-on-surface font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-brand-red-deep">Emploi du Temps</h2>
+          <p className="text-secondary font-body-md text-body-md mt-2">Semaine 24 — Ingénierie Logicielle & Innovation</p>
         </div>
         <div className="flex gap-3">
           <button className="flex items-center gap-2 border border-neutral-gray-200 px-4 py-2 rounded-lg hover:bg-surface transition-colors font-label-md text-label-md font-bold" onClick={() => window.print()}>
