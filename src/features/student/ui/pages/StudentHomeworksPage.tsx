@@ -1,12 +1,11 @@
-import React from 'react';
 
 export function StudentHomeworksPage() {
   return (
-    <section className="max-w-[1280px] mx-auto px-8 py-8 animate-fade-in">
+    <section className="max-w-[1280px] mx-auto p-4 md:p-8 animate-fade-in">
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <h2 className="font-headline-lg text-[32px] text-on-surface font-bold">Gestion des Travaux Académiques</h2>
+          <h2 className="font-headline-lg text-4xl text-on-surface font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-brand-red-deep">Gestion des Travaux</h2>
           <p className="text-on-surface-variant font-body-lg max-w-2xl mt-2">Gérez vos soumissions, suivez vos échéances et optimisez votre temps avec l'analyse prédictive IA.</p>
         </div>
         <div className="flex items-center gap-3">
@@ -18,7 +17,7 @@ export function StudentHomeworksPage() {
               <span translate="no" className="material-symbols-outlined">format_list_bulleted</span>
             </button>
           </div>
-          <button className="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md flex items-center gap-2 hover:bg-brand-red-deep transition-colors active:scale-95 shadow-sm font-bold">
+          <button className="bg-gradient-to-r from-primary to-brand-red-deep text-white px-6 py-2.5 rounded-xl font-label-md flex items-center gap-2 hover:shadow-lg transition-all active:scale-95 shadow-md font-bold">
             <span translate="no" className="material-symbols-outlined text-sm">add</span>
             Nouvelle Soumission
           </button>
@@ -69,7 +68,7 @@ export function StudentHomeworksPage() {
       <div className="bg-white border border-neutral-gray-200 rounded-xl p-4 mb-8 flex flex-wrap items-center gap-4">
         <div className="flex-1 min-w-[200px] relative">
           <span translate="no" className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-gray-600 text-sm">filter_list</span>
-          <select className="w-full pl-10 pr-4 py-2 bg-transparent border-none focus:ring-0 text-body-md appearance-none cursor-pointer outline-none">
+          <select aria-label="Filtrer par cours" className="w-full pl-10 pr-4 py-2 bg-transparent border-none focus:ring-0 text-body-md appearance-none cursor-pointer outline-none">
             <option>Tous les cours</option>
             <option>Développement Fullstack</option>
             <option>Data Science</option>

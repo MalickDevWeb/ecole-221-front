@@ -1,13 +1,12 @@
-import React from 'react';
 
 export function StudentSchedulePage() {
   return (
-    <div className="flex-1 p-8 bg-white animate-fade-in">
+    <div className="flex-1 p-4 md:p-8 bg-white animate-fade-in max-w-[1280px] mx-auto w-full min-w-0 overflow-x-hidden">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <h1 className="font-headline-lg text-[32px] text-primary font-bold">Emploi du temps hebdomadaire</h1>
-          <p className="text-secondary font-body-md text-body-md">Semaine du 23 au 27 Octobre 2023 • Semestre 1</p>
+          <h2 className="font-headline-lg text-4xl text-on-surface font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-brand-red-deep">Emploi du Temps</h2>
+          <p className="text-secondary font-body-md text-body-md mt-2">Semaine 24 — Ingénierie Logicielle & Innovation</p>
         </div>
         <div className="flex gap-3">
           <button className="flex items-center gap-2 border border-neutral-gray-200 px-4 py-2 rounded-lg hover:bg-surface transition-colors font-label-md text-label-md font-bold" onClick={() => window.print()}>
@@ -41,8 +40,8 @@ export function StudentSchedulePage() {
         </div>
       </div>
 
-      {/* Schedule Grid Container */}
-      <div className="overflow-x-auto rounded-xl border border-neutral-gray-200">
+      {/* Schedule Grid Container (Desktop/Tablet) */}
+      <div className="hidden md:block overflow-x-auto rounded-xl border border-neutral-gray-200 mb-8">
         <div className="min-w-[900px] bg-white" style={{ display: 'grid', gridTemplateColumns: '80px repeat(5, 1fr)', gridTemplateRows: 'auto repeat(10, minmax(60px, auto))' }}>
           {/* Header Row */}
           <div className="bg-surface-container border-b border-neutral-gray-200 h-12"></div>
@@ -161,6 +160,88 @@ export function StudentSchedulePage() {
           {/* 17:00 Row */}
           <div className="border-r border-neutral-gray-200 flex items-start justify-center pt-2 text-label-md text-secondary font-bold">17:00</div>
           {[0,1,2,3,4].map(i => <div key={i} className="border-r border-b border-neutral-gray-200 p-1"></div>)}
+        </div>
+      </div>
+
+      {/* Mobile Simplified Schedule List View */}
+      <div className="md:hidden space-y-6 mb-8">
+        <div className="flex items-center justify-between">
+          <h3 className="font-title-lg text-lg font-bold">Planning de la semaine</h3>
+          <select aria-label="Choisir un jour" className="bg-surface-container-low border border-neutral-gray-200 rounded-lg px-3 py-1.5 text-label-md font-bold outline-none">
+            <option>Lundi 23 Oct</option>
+            <option>Mardi 24 Oct</option>
+            <option>Mercredi 25 Oct</option>
+            <option>Jeudi 26 Oct</option>
+            <option>Vendredi 27 Oct</option>
+          </select>
+        </div>
+
+        <div className="relative border-l-2 border-neutral-gray-200 ml-3 space-y-8">
+          {/* Mobile Course Card 1 */}
+          <div className="relative pl-6">
+            <div className="absolute w-4 h-4 bg-primary rounded-full -left-[9px] top-1 border-4 border-white"></div>
+            <span className="text-secondary font-bold text-label-md">08:00 - 10:00</span>
+            <div className="mt-2 p-4 bg-brand-red-light border border-primary/20 rounded-xl shadow-sm relative overflow-hidden group">
+              <div className="absolute right-0 top-0 bottom-0 w-2 bg-primary"></div>
+              <span className="bg-primary text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase mb-2 inline-block">CM</span>
+              <h4 className="font-title-lg text-on-surface font-bold leading-tight mb-2">Algorithmique Avancée</h4>
+              <div className="flex items-center gap-2 text-secondary text-label-md font-bold">
+                <span translate="no" className="material-symbols-outlined text-[16px]">location_on</span>
+                Amphi A
+              </div>
+              <button className="w-full mt-4 py-2 border border-primary/30 text-primary rounded-lg text-label-md font-bold flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-colors">
+                <span translate="no" className="material-symbols-outlined text-[18px]">info</span>
+                Détails du cours
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Course Card 2 */}
+          <div className="relative pl-6">
+            <div className="absolute w-4 h-4 bg-blue-500 rounded-full -left-[9px] top-1 border-4 border-white"></div>
+            <span className="text-secondary font-bold text-label-md">10:00 - 12:00</span>
+            <div className="mt-2 p-4 bg-blue-50 border border-blue-200 rounded-xl shadow-sm relative overflow-hidden group">
+              <div className="absolute right-0 top-0 bottom-0 w-2 bg-blue-500"></div>
+              <span className="bg-blue-500 text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase mb-2 inline-block">TD</span>
+              <h4 className="font-title-lg text-on-surface font-bold leading-tight mb-2">Mathématiques Appliquées</h4>
+              <div className="flex items-center gap-2 text-secondary text-label-md font-bold">
+                <span translate="no" className="material-symbols-outlined text-[16px]">location_on</span>
+                Salle 102
+              </div>
+              <button className="w-full mt-4 py-2 border border-blue-500/30 text-blue-600 rounded-lg text-label-md font-bold flex items-center justify-center gap-2 hover:bg-blue-500 hover:text-white transition-colors">
+                <span translate="no" className="material-symbols-outlined text-[18px]">info</span>
+                Détails du cours
+              </button>
+            </div>
+          </div>
+          
+          {/* Mobile Break */}
+          <div className="relative pl-6">
+            <div className="absolute w-3 h-3 bg-neutral-gray-400 rounded-full -left-[7px] top-1.5 border-2 border-white"></div>
+            <span className="text-secondary font-bold text-label-md">12:00 - 13:00</span>
+            <div className="mt-2 p-3 bg-neutral-gray-100 rounded-xl shadow-sm text-center">
+              <span className="text-secondary font-bold text-label-md italic">Pause Déjeuner</span>
+            </div>
+          </div>
+
+          {/* Mobile Course Card 3 */}
+          <div className="relative pl-6">
+            <div className="absolute w-4 h-4 bg-success-green rounded-full -left-[9px] top-1 border-4 border-white"></div>
+            <span className="text-secondary font-bold text-label-md">13:00 - 15:00</span>
+            <div className="mt-2 p-4 bg-green-50 border border-green-200 rounded-xl shadow-sm relative overflow-hidden group">
+              <div className="absolute right-0 top-0 bottom-0 w-2 bg-success-green"></div>
+              <span className="bg-success-green text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase mb-2 inline-block">TP</span>
+              <h4 className="font-title-lg text-on-surface font-bold leading-tight mb-2">Architecture Réseaux</h4>
+              <div className="flex items-center gap-2 text-secondary text-label-md font-bold">
+                <span translate="no" className="material-symbols-outlined text-[16px]">location_on</span>
+                Labo 204
+              </div>
+              <button className="w-full mt-4 py-2 border border-success-green/30 text-success-green rounded-lg text-label-md font-bold flex items-center justify-center gap-2 hover:bg-success-green hover:text-white transition-colors">
+                <span translate="no" className="material-symbols-outlined text-[18px]">info</span>
+                Détails du cours
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
