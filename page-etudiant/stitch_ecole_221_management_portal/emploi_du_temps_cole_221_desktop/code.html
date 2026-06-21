@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "neutral-gray-600": "#4A4D50",
+                    "on-background": "#291715",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#e7bdb8",
+                    "tertiary": "#595c5d",
+                    "on-primary-container": "#fffafa",
+                    "outline": "#926f6b",
+                    "on-primary": "#ffffff",
+                    "background": "#fff8f7",
+                    "primary-fixed": "#ffdad6",
+                    "surface": "#fff8f7",
+                    "secondary-container": "#e2e2e5",
+                    "on-secondary-fixed-variant": "#454749",
+                    "surface-variant": "#fddbd7",
+                    "tertiary-container": "#727475",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#5d3f3c",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#93000d",
+                    "on-secondary-container": "#636467",
+                    "surface-tint": "#c00014",
+                    "on-primary-fixed": "#410002",
+                    "neutral-gray-200": "#E9ECEF",
+                    "on-surface": "#291715",
+                    "secondary-fixed": "#e2e2e5",
+                    "surface-container-low": "#fff0ee",
+                    "primary-fixed-dim": "#ffb4ab",
+                    "inverse-on-surface": "#ffedea",
+                    "surface-bright": "#fff8f7",
+                    "surface-container-high": "#ffe2de",
+                    "primary": "#ba0013",
+                    "inverse-surface": "#402b29",
+                    "primary-container": "#e31e24",
+                    "surface-container": "#ffe9e6",
+                    "tertiary-fixed": "#e1e3e4",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-tertiary-fixed-variant": "#454748",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c5c7c8",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#fafbfc",
+                    "surface-dim": "#f4d2cf",
+                    "brand-red-light": "#FFEBEC",
+                    "brand-red-deep": "#B3181C",
+                    "on-tertiary-fixed": "#191c1d",
+                    "surface-container-highest": "#fddbd7",
+                    "secondary": "#5d5e61",
+                    "inverse-primary": "#ffb4ab",
+                    "error-container": "#ffdad6",
+                    "success-green": "#28A745"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "max-width": "1280px",
+                    "gutter": "24px",
+                    "base-unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "slogan-accent": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "slogan-accent": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: 80px repeat(5, 1fr);
+            grid-template-rows: auto repeat(10, minmax(60px, auto));
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; }
+            .schedule-container { border: none !important; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-surface border-b border-neutral-gray-200">
+<div class="flex justify-between items-center px-margin-desktop max-w-max-width mx-auto h-16">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary">École 221</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-secondary hover:text-primary font-body-md text-body-md transition-colors" href="#">Dashboard</a>
+<a class="text-secondary hover:text-primary font-body-md text-body-md transition-colors" href="#">Courses</a>
+<a class="text-primary border-b-2 border-primary font-bold pb-1 font-body-md text-body-md" href="#">Schedule</a>
+<a class="text-secondary hover:text-primary font-body-md text-body-md transition-colors" href="#">Grades</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-brand-red-light transition-colors active:scale-95">
+<span class="material-symbols-outlined text-secondary">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-brand-red-light transition-colors active:scale-95">
+<span class="material-symbols-outlined text-secondary">chat_bubble</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-neutral-gray-200 ml-2">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a university student with a friendly expression, set against a clean, out-of-focus academic library background. The lighting is bright and natural, reflecting a corporate modern aesthetic with high clarity and professional contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvNiKohvLa0n5zU_KjrTY1z6tphJBYCrP6jgvcOidiqsHs0S2gFgESVbsMIRUXD6HRSc4uwdFucIjVMWmw2YVcUsVB6Q97GyXn8cBo_8nPlN1x6Oo7DFuDCktM8qHNA4vBBYvGIAjH18Uzd0pUEjGTzJSaLdio0U6TKiEMg3B1iTmNfO8f05tNqyyTPPHJmYIy0UUTngw7gMk1ClTFzivymYjTuHiYQuXMSSNRMbY_xWpEovcuEZHMUGlicnYh0ssC4c4kGYqHk88"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex max-w-max-width mx-auto min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen py-8 px-4 gap-4 bg-surface-container-low border-r border-neutral-gray-200 w-64 sticky top-16">
+<div class="mb-4">
+<h3 class="font-slogan-accent text-slogan-accent text-brand-red-deep">STUDENT PORTAL</h3>
+<p class="text-label-md font-label-md text-secondary">Academic Year 2023-24</p>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 p-3 text-secondary hover:translate-x-1 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-secondary hover:translate-x-1 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md text-label-md">My Courses</span>
+</a>
+<a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container font-bold rounded-lg translate-x-1" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-secondary hover:translate-x-1 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined">grade</span>
+<span class="font-label-md text-label-md">Grades</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-secondary hover:translate-x-1 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+<div class="mt-auto pt-8 border-t border-neutral-gray-200">
+<button class="w-full bg-brand-red-deep text-white py-3 px-4 rounded-lg flex items-center justify-center gap-2 mb-4 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+<span class="font-label-md text-label-md">AI Tutor Assistant</span>
+</button>
+<div class="space-y-1">
+<a class="flex items-center gap-3 p-2 text-secondary hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 p-2 text-secondary hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-margin-desktop bg-white">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Emploi du temps hebdomadaire</h1>
+<p class="text-secondary font-body-md text-body-md">Semaine du 23 au 27 Octobre 2023 • Semestre 1</p>
+</div>
+<div class="flex gap-3 no-print">
+<button class="flex items-center gap-2 border border-neutral-gray-200 px-4 py-2 rounded-lg hover:bg-surface transition-colors font-label-md text-label-md" onclick="window.print()">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                        Imprimer
+                    </button>
+<button class="flex items-center gap-2 bg-primary px-4 py-2 rounded-lg text-white hover:opacity-90 transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">calendar_add_on</span>
+                        Exporter Google Calendar
+                    </button>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap gap-4 mb-6 p-4 bg-surface-container-low rounded-xl border border-neutral-gray-200 no-print">
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 bg-brand-red-light border-l-4 border-primary rounded-sm"></div>
+<span class="text-label-md font-label-md">CM : Cours Magistral</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 bg-blue-50 border-l-4 border-blue-500 rounded-sm"></div>
+<span class="text-label-md font-label-md">TD : Travaux Dirigés</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 bg-green-50 border-l-4 border-success-green rounded-sm"></div>
+<span class="text-label-md font-label-md">TP : Travaux Pratiques</span>
+</div>
+<div class="flex items-center gap-2 ml-auto text-secondary">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span class="text-label-md font-label-md italic">Cliquez sur un créneau pour voir les détails</span>
+</div>
+</div>
+<!-- Schedule Grid Container -->
+<div class="overflow-x-auto schedule-container rounded-xl border border-neutral-gray-200">
+<div class="schedule-grid min-w-[900px] bg-white">
+<!-- Grid Header -->
+<div class="bg-surface-container border-b border-neutral-gray-200 h-12"></div>
+<div class="bg-surface-container border-b border-neutral-gray-200 flex flex-col items-center justify-center p-2">
+<span class="font-bold text-label-md">LUNDI</span>
+<span class="text-[10px] text-secondary">23 Oct</span>
+</div>
+<div class="bg-surface-container border-b border-neutral-gray-200 flex flex-col items-center justify-center p-2">
+<span class="font-bold text-label-md">MARDI</span>
+<span class="text-[10px] text-secondary">24 Oct</span>
+</div>
+<div class="bg-surface-container border-b border-neutral-gray-200 flex flex-col items-center justify-center p-2">
+<span class="font-bold text-label-md">MERCREDI</span>
+<span class="text-[10px] text-secondary">25 Oct</span>
+</div>
+<div class="bg-surface-container border-b border-neutral-gray-200 flex flex-col items-center justify-center p-2">
+<span class="font-bold text-label-md">JEUDI</span>
+<span class="text-[10px] text-secondary">26 Oct</span>
+</div>
+<div class="bg-surface-container border-b border-neutral-gray-200 flex flex-col items-center justify-center p-2">
+<span class="font-bold text-label-md">VENDREDI</span>
+<span class="text-[10px] text-secondary">27 Oct</span>
+</div>
+<!-- Time Slots -->
+<div class="border-r border-neutral-gray-200 flex items-start justify-center pt-2 text-label-md text-secondary font-medium">08:00</div>
+<div class="border-r border-b border-neutral-gray-200 p-1">
+<!-- Monday 08:00-10:00 CM -->
+<div class="h-[120px] bg-brand-red-light border-l-4 border-primary p-2 rounded-r flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div>
+<span class="block text-[10px] font-bold text-primary mb-1">CM</span>
+<h4 class="font-label-md text-label-md text-on-surface leading-tight">Algorithmique Avancée</h4>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                                Amphi A
+                            </div>
+</div>
+</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1">
+<!-- Wed 08:00-11:00 TP -->
+<div class="h-[180px] bg-green-50 border-l-4 border-success-green p-2 rounded-r flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div>
+<span class="block text-[10px] font-bold text-success-green mb-1">TP</span>
+<h4 class="font-label-md text-label-md text-on-surface leading-tight">Architecture Réseaux</h4>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                                Labo 204
+                            </div>
+</div>
+</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1">
+<!-- Fri 08:00-10:00 TD -->
+<div class="h-[120px] bg-blue-50 border-l-4 border-blue-500 p-2 rounded-r flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div>
+<span class="block text-[10px] font-bold text-blue-500 mb-1">TD</span>
+<h4 class="font-label-md text-label-md text-on-surface leading-tight">Mathématiques Appliquées</h4>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                                Salle 102
+                            </div>
+</div>
+</div>
+<div class="border-r border-neutral-gray-200 flex items-start justify-center pt-2 text-label-md text-secondary font-medium">09:00</div>
+<!-- Empty rows for 09:00, 10:00, etc handled by span-likes -->
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1">
+<div class="h-[120px] bg-blue-50 border-l-4 border-blue-500 p-2 rounded-r flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div>
+<span class="block text-[10px] font-bold text-blue-500 mb-1">TD</span>
+<h4 class="font-label-md text-label-md text-on-surface leading-tight">Anglais Technique</h4>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                                Salle 301
+                            </div>
+</div>
+</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-neutral-gray-200 flex items-start justify-center pt-2 text-label-md text-secondary font-medium">10:00</div>
+<div class="border-r border-b border-neutral-gray-200 p-1">
+<div class="h-[120px] bg-brand-red-light border-l-4 border-primary p-2 rounded-r flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div>
+<span class="block text-[10px] font-bold text-primary mb-1">CM</span>
+<h4 class="font-label-md text-label-md text-on-surface leading-tight">Éthique &amp; Droit Numérique</h4>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                                Amphi B
+                            </div>
+</div>
+</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1">
+<div class="h-[120px] bg-green-50 border-l-4 border-success-green p-2 rounded-r flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div>
+<span class="block text-[10px] font-bold text-success-green mb-1">TP</span>
+<h4 class="font-label-md text-label-md text-on-surface leading-tight">Systèmes d'Exploitation</h4>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                                Salle Info 4
+                            </div>
+</div>
+</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-neutral-gray-200 flex items-start justify-center pt-2 text-label-md text-secondary font-medium">11:00</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<!-- Lunch Break -->
+<div class="border-r border-neutral-gray-200 flex items-center justify-center text-label-md text-secondary font-medium bg-neutral-gray-200/30">12:00</div>
+<div class="bg-neutral-gray-200/30 border-b border-neutral-gray-200 flex items-center justify-center text-secondary italic text-label-md font-label-md h-12" colspan="5">Pause Déjeuner</div>
+<div class="bg-neutral-gray-200/30 border-b border-neutral-gray-200"></div>
+<div class="bg-neutral-gray-200/30 border-b border-neutral-gray-200"></div>
+<div class="bg-neutral-gray-200/30 border-b border-neutral-gray-200"></div>
+<div class="bg-neutral-gray-200/30 border-b border-neutral-gray-200"></div>
+<div class="border-r border-neutral-gray-200 flex items-start justify-center pt-2 text-label-md text-secondary font-medium">13:00</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1">
+<div class="h-[180px] bg-brand-red-light border-l-4 border-primary p-2 rounded-r flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div>
+<span class="block text-[10px] font-bold text-primary mb-1">CM</span>
+<h4 class="font-label-md text-label-md text-on-surface leading-tight">Intelligence Artificielle</h4>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                                Amphi A
+                            </div>
+</div>
+</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1">
+<div class="h-[120px] bg-blue-50 border-l-4 border-blue-500 p-2 rounded-r flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div>
+<span class="block text-[10px] font-bold text-blue-500 mb-1">TD</span>
+<h4 class="font-label-md text-label-md text-on-surface leading-tight">Base de Données SQL</h4>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                                Salle 205
+                            </div>
+</div>
+</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-neutral-gray-200 flex items-start justify-center pt-2 text-label-md text-secondary font-medium">14:00</div>
+<div class="border-r border-b border-neutral-gray-200 p-1">
+<div class="h-[120px] bg-green-50 border-l-4 border-success-green p-2 rounded-r flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div>
+<span class="block text-[10px] font-bold text-success-green mb-1">TP</span>
+<h4 class="font-label-md text-label-md text-on-surface leading-tight">Développement Web Fullstack</h4>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                                Labo 10
+                            </div>
+</div>
+</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-neutral-gray-200 flex items-start justify-center pt-2 text-label-md text-secondary font-medium">15:00</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1">
+<div class="h-[120px] bg-brand-red-light border-l-4 border-primary p-2 rounded-r flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div>
+<span class="block text-[10px] font-bold text-primary mb-1">CM</span>
+<h4 class="font-label-md text-label-md text-on-surface leading-tight">Cybersécurité</h4>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<span class="material-symbols-outlined text-[12px]">location_on</span>
+                                Amphi C
+                            </div>
+</div>
+</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-neutral-gray-200 flex items-start justify-center pt-2 text-label-md text-secondary font-medium">16:00</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-neutral-gray-200 flex items-start justify-center pt-2 text-label-md text-secondary font-medium">17:00</div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-b border-neutral-gray-200 p-1"></div>
+<div class="border-r border-neutral-gray-200 flex items-start justify-center pt-2 text-label-md text-secondary font-medium">18:00</div>
+<div class="border-r border-neutral-gray-200 p-1"></div>
+<div class="border-r border-neutral-gray-200 p-1"></div>
+<div class="border-r border-neutral-gray-200 p-1"></div>
+<div class="border-r border-neutral-gray-200 p-1"></div>
+<div class="border-r border-neutral-gray-200 p-1"></div>
+</div>
+</div>
+<!-- Dashboard Insights -->
+<div class="mt-8 grid md:grid-cols-3 gap-6 no-print">
+<div class="p-6 bg-white border border-neutral-gray-200 rounded-xl shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 bg-brand-red-light rounded-lg">
+<span class="material-symbols-outlined text-primary">timer</span>
+</div>
+<h3 class="font-title-lg text-title-lg">Heures de cours</h3>
+</div>
+<p class="text-[32px] font-bold text-on-surface">24h</p>
+<p class="text-secondary text-label-md">Total hebdomadaire</p>
+</div>
+<div class="p-6 bg-white border border-neutral-gray-200 rounded-xl shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 bg-blue-50 rounded-lg">
+<span class="material-symbols-outlined text-blue-500">book</span>
+</div>
+<h3 class="font-title-lg text-title-lg">Examens proches</h3>
+</div>
+<p class="text-[32px] font-bold text-on-surface">2</p>
+<p class="text-secondary text-label-md">Prévus la semaine prochaine</p>
+</div>
+<div class="p-6 bg-white border border-neutral-gray-200 rounded-xl shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 bg-green-50 rounded-lg">
+<span class="material-symbols-outlined text-success-green">task_alt</span>
+</div>
+<h3 class="font-title-lg text-title-lg">Assiduité</h3>
+</div>
+<p class="text-[32px] font-bold text-on-surface">98%</p>
+<p class="text-secondary text-label-md">Ce semestre</p>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container-highest border-t border-neutral-gray-200 no-print">
+<div class="flex flex-col md:flex-row justify-between items-center py-8 px-margin-desktop max-w-max-width mx-auto">
+<div class="mb-4 md:mb-0">
+<span class="font-headline-md text-headline-md text-primary">École 221</span>
+<p class="text-label-md font-label-md text-on-surface-variant/70 mt-1">© 2024 École 221. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant/70 font-label-md text-label-md hover:text-primary transition-colors cursor-pointer" href="#">Support</a>
+<a class="text-on-surface-variant/70 font-label-md text-label-md hover:text-primary transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant/70 font-label-md text-label-md hover:text-primary transition-colors cursor-pointer" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple interaction for schedule cards
+        document.querySelectorAll('.schedule-grid > div > div').forEach(card => {
+            card.addEventListener('click', () => {
+                const courseName = card.querySelector('h4').textContent;
+                const type = card.querySelector('span').textContent;
+                const room = card.innerText.split('\n').pop();
+                
+                // Minimalist UI feedback
+                card.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    card.style.transform = 'scale(1)';
+                    alert(`Détails du cours :\n${courseName}\nType: ${type}\nLocalisation: ${room}\nEnseignant: Dr. M. Sy`);
+                }, 100);
+            });
+        });
+
+        // Search Bar (Mock)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && (e.metaKey || e.ctrlKey)) {
+                e.preventDefault();
+                alert('Ouverture de la recherche globale...');
+            }
+        });
+    </script>
+</body></html>

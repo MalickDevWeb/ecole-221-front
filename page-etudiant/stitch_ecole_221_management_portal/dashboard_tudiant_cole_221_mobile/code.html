@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>École 221 - Tableau de Bord Étudiant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(233, 236, 239, 0.5);
+        }
+        body {
+            background-color: #fff8f7;
+            color: #291715;
+            overflow-x: hidden;
+        }
+        /* Custom scrollbar for a clean UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff8f7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e7bdb8;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "neutral-gray-600": "#4A4D50",
+                    "on-background": "#291715",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#e7bdb8",
+                    "tertiary": "#595c5d",
+                    "on-primary-container": "#fffafa",
+                    "outline": "#926f6b",
+                    "on-primary": "#ffffff",
+                    "background": "#fff8f7",
+                    "primary-fixed": "#ffdad6",
+                    "surface": "#fff8f7",
+                    "secondary-container": "#e2e2e5",
+                    "on-secondary-fixed-variant": "#454749",
+                    "surface-variant": "#fddbd7",
+                    "tertiary-container": "#727475",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#5d3f3c",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#93000d",
+                    "on-secondary-container": "#636467",
+                    "surface-tint": "#c00014",
+                    "on-primary-fixed": "#410002",
+                    "neutral-gray-200": "#E9ECEF",
+                    "on-surface": "#291715",
+                    "secondary-fixed": "#e2e2e5",
+                    "surface-container-low": "#fff0ee",
+                    "primary-fixed-dim": "#ffb4ab",
+                    "inverse-on-surface": "#ffedea",
+                    "surface-bright": "#fff8f7",
+                    "surface-container-high": "#ffe2de",
+                    "primary": "#ba0013",
+                    "inverse-surface": "#402b29",
+                    "primary-container": "#e31e24",
+                    "surface-container": "#ffe9e6",
+                    "tertiary-fixed": "#e1e3e4",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-tertiary-fixed-variant": "#454748",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c5c7c8",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#fafbfc",
+                    "surface-dim": "#f4d2cf",
+                    "brand-red-light": "#FFEBEC",
+                    "brand-red-deep": "#B3181C",
+                    "on-tertiary-fixed": "#191c1d",
+                    "surface-container-highest": "#fddbd7",
+                    "secondary": "#5d5e61",
+                    "inverse-primary": "#ffb4ab",
+                    "error-container": "#ffdad6",
+                    "success-green": "#28A745"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "max-width": "1280px",
+                    "gutter": "24px",
+                    "base-unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "slogan-accent": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "slogan-accent": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md bg-surface">
+<!-- Shell Layout Wrapper -->
+<div class="flex h-screen overflow-hidden">
+<!-- NavigationDrawer (Hidden on mobile) -->
+<aside class="hidden lg:flex flex-col h-full py-6 px-4 space-y-2 bg-surface border-r border-neutral-gray-200 w-80 shrink-0">
+<div class="mb-8 px-4">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">École 221</h1>
+<div class="mt-6 flex items-center space-x-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="Close-up professional portrait of a young West African university student smiling, set against a blurred academic background with warm lighting. The image style is clean, sharp, and corporate, emphasizing academic excellence and personality. The lighting is soft and natural, highlighting professional attire and a modern, high-end educational aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCoRpJlOc2Vj8fBPtFMdIytn9qmfUCUkFaLDxdnUxsK8S40Er8hsNLioHH2TvAEkgRb7u_mSqLq0eNRPqaFjZmcgG-X7bgTQeUjb0hIJKh0f7243nc12v1pVCH9bOTCAPdcFcSIxyzXgRaEShM7lfs7bgYSoS7426cfAL5TXmE3TlqEkp3ZzqyCmQsHWV8qm0NKg7snl_mVDUvw5AKmRi3wjKGEJ8-Rxlv8O17HPYZeSxmF5zZkoXzUj26Mo_zd_IWuaOqlS4RE8M"/>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-primary truncate">Moussa Traoré</p>
+<p class="text-neutral-gray-600 text-label-md uppercase tracking-wider">ID: 221-9982</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Dashboard Active -->
+<a class="flex items-center px-4 py-3 text-primary bg-brand-red-light font-bold border-r-4 border-primary transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="analytics">analytics</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center px-4 py-3 text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="menu_book">menu_book</span>
+<span class="font-body-md">My Courses</span>
+</a>
+<a class="flex items-center px-4 py-3 text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="event_note">event_note</span>
+<span class="font-body-md">Class Schedule</span>
+</a>
+<a class="flex items-center px-4 py-3 text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="fact_check">fact_check</span>
+<span class="font-body-md">Academic Grades</span>
+</a>
+<a class="flex items-center px-4 py-3 text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="assignment">assignment</span>
+<span class="font-body-md">Assignments</span>
+</a>
+<a class="flex items-center px-4 py-3 text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="psychology">psychology</span>
+<span class="font-body-md">AI Insights</span>
+</a>
+</nav>
+<div class="mt-auto px-4 pt-4 border-t border-neutral-gray-200">
+<p class="text-label-md text-neutral-gray-600 opacity-60">Academic Year 2023-24</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-y-auto">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-30 bg-surface border-b border-neutral-gray-200">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-max-width mx-auto">
+<div class="flex items-center gap-4 lg:hidden">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">École 221</h1>
+</div>
+<div class="hidden lg:block">
+<span class="text-neutral-gray-600 font-medium">Tableau de Bord Étudiant</span>
+</div>
+<div class="flex items-center space-x-6">
+<div class="relative cursor-pointer group">
+<span class="material-symbols-outlined text-secondary hover:text-primary transition-colors" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 bg-primary w-2 h-2 rounded-full border-2 border-surface"></span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-neutral-gray-200">
+<img class="w-full h-full object-cover" data-alt="A small circular avatar profile picture of a male student with a bright, welcoming expression. Minimalist background in soft neutral tones to ensure focus on the subject. Clean, professional lighting consistent with a high-end educational portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIXRN06F5jb5HGbxMK50fv0pvXfqzkQNzE1bSWjxekZqL6o3DmisSgoGGSNVT9GM8VGSc0YYp0Kj3DfW6-D0PKsrVIJ-O2K2QFXIkuhwmKFNy-KebgSTVWodAUlbH-r0KC1TAt4sjv5lKOMuzcrs75l1j1Z3QfuQqqzAndYI8-oaGsMc9Wz2v8qQLiwemuIq-4TBoqXUEfBSjmuINWJhQlqcbr_4zP2jfdmz9xo4MRAbBdXl-I_BIvXRYRQ_s3yonyUxbNNHF5MTo"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-6 md:p-margin-desktop max-w-max-width mx-auto w-full space-y-8 pb-24 lg:pb-8">
+<!-- Welcome Banner -->
+<section class="relative overflow-hidden rounded-xl bg-primary-container text-on-primary-container p-8 md:p-12 shadow-sm">
+<div class="relative z-10 max-w-2xl">
+<h2 class="font-display-lg text-display-lg mb-2">Bonjour, Moussa.</h2>
+<p class="font-body-lg text-body-lg opacity-90 mb-6">Prêt pour vos défis du jour ? Vous avez 3 cours prévus et un projet à finaliser pour ce soir.</p>
+<button class="bg-surface text-primary px-6 py-3 rounded-lg font-title-lg hover:bg-brand-red-light transition-all flex items-center gap-2 active:opacity-80">
+                            Voir mon emploi du temps
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Decorative Element -->
+<div class="absolute top-0 right-0 h-full w-1/3 bg-white/10 -skew-x-12 transform translate-x-1/2"></div>
+</section>
+<!-- Bento Grid for Stats and Schedule -->
+<div class="bento-grid">
+<!-- Progress Card (4 cols) -->
+<div class="col-span-12 lg:col-span-4 bg-white border border-neutral-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-title-lg text-title-lg">Progression Académique</h3>
+<span class="bg-success-green/10 text-success-green px-2 py-1 rounded text-label-md font-bold">+12%</span>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-label-md mb-2">
+<span>Semestre 1 - Global</span>
+<span class="font-bold">84%</span>
+</div>
+<div class="w-full bg-neutral-gray-200 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[84%] rounded-full"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-surface-container-low rounded-lg">
+<p class="text-label-md text-neutral-gray-600">Moyenne</p>
+<p class="font-headline-md text-headline-md">16.5/20</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<p class="text-label-md text-neutral-gray-600">Rang</p>
+<p class="font-headline-md text-headline-md">3ème</p>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-6 text-primary font-semibold flex items-center gap-1 text-body-md hover:underline">
+                            Détails des notes [ Voir Plus ]
+                        </button>
+</div>
+<!-- Next Classes (8 cols) -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-neutral-gray-200 rounded-xl p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-lg text-title-lg">Prochains Cours Aujourd'hui</h3>
+<p class="text-label-md text-neutral-gray-600">Mardi, 24 Octobre</p>
+</div>
+<div class="space-y-4">
+<!-- Class Item -->
+<div class="flex items-center p-4 border border-neutral-gray-200 rounded-lg hover:border-primary/30 transition-colors group">
+<div class="w-16 flex flex-col items-center border-r border-neutral-gray-200 pr-4">
+<span class="text-primary font-bold">09:00</span>
+<span class="text-label-md text-neutral-gray-600">10:30</span>
+</div>
+<div class="pl-6 flex-1">
+<p class="font-title-lg text-primary group-hover:text-primary transition-colors">Algorithmes Avancés</p>
+<p class="text-body-md text-neutral-gray-600 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span> Amphi A1 • Dr. Sylla
+                                    </p>
+</div>
+<div class="hidden md:block">
+<span class="bg-brand-red-light text-primary px-3 py-1 rounded-full text-label-md font-semibold">Présentiel</span>
+</div>
+</div>
+<!-- Class Item -->
+<div class="flex items-center p-4 border border-neutral-gray-200 rounded-lg hover:border-primary/30 transition-colors group">
+<div class="w-16 flex flex-col items-center border-r border-neutral-gray-200 pr-4">
+<span class="text-primary font-bold">11:00</span>
+<span class="text-label-md text-neutral-gray-600">13:00</span>
+</div>
+<div class="pl-6 flex-1">
+<p class="font-title-lg text-primary group-hover:text-primary transition-colors">Développement Web (React)</p>
+<p class="text-body-md text-neutral-gray-600 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="videocam">videocam</span> Google Meet • Mme Diop
+                                    </p>
+</div>
+<div class="hidden md:block">
+<span class="bg-surface-container-high text-neutral-gray-600 px-3 py-1 rounded-full text-label-md font-semibold">Distanciel</span>
+</div>
+</div>
+<!-- Class Item -->
+<div class="flex items-center p-4 border border-neutral-gray-200 rounded-lg hover:border-primary/30 transition-colors group opacity-50">
+<div class="w-16 flex flex-col items-center border-r border-neutral-gray-200 pr-4">
+<span class="text-neutral-gray-600 font-bold">14:30</span>
+<span class="text-label-md text-neutral-gray-600">16:30</span>
+</div>
+<div class="pl-6 flex-1">
+<p class="font-title-lg text-neutral-gray-600">Management de Projet</p>
+<p class="text-body-md text-neutral-gray-600 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span> Salle 204 • M. Fall
+                                    </p>
+</div>
+<div class="hidden md:block">
+<span class="bg-surface-container-high text-neutral-gray-600 px-3 py-1 rounded-full text-label-md font-semibold">Présentiel</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Assignments & AI -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Upcoming Assignments -->
+<div class="bg-white border border-neutral-gray-200 rounded-xl p-6 shadow-sm overflow-hidden">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="assignment_late">assignment_late</span>
+<h3 class="font-title-lg text-title-lg">Devoirs &amp; Projets</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center p-3 bg-brand-red-light/30 rounded-lg border-l-4 border-primary">
+<div class="flex-1">
+<p class="font-bold text-body-md">Rapport final - Algorithmes</p>
+<p class="text-label-md text-neutral-gray-600">Échéance: Aujourd'hui, 23:59</p>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded text-label-md hover:bg-brand-red-deep transition-all">Soumettre</button>
+</div>
+<div class="flex items-center p-3 bg-surface rounded-lg border-l-4 border-neutral-gray-200">
+<div class="flex-1">
+<p class="font-bold text-body-md">TP React - Portfolio</p>
+<p class="text-label-md text-neutral-gray-600">Échéance: Dans 3 jours</p>
+</div>
+<span class="material-symbols-outlined text-neutral-gray-600" data-icon="pending_actions">pending_actions</span>
+</div>
+<div class="flex items-center p-3 bg-surface rounded-lg border-l-4 border-neutral-gray-200">
+<div class="flex-1">
+<p class="font-bold text-body-md">Quiz d'anglais technique</p>
+<p class="text-label-md text-neutral-gray-600">Échéance: Dans 5 jours</p>
+</div>
+<span class="material-symbols-outlined text-neutral-gray-600" data-icon="hourglass_empty">hourglass_empty</span>
+</div>
+</div>
+</div>
+<!-- AI Personal Recommendations -->
+<div class="bg-inverse-surface text-inverse-on-surface rounded-xl p-6 shadow-md relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="psychology">psychology</span>
+<h3 class="font-title-lg text-title-lg text-white">Recommandations IA</h3>
+</div>
+<p class="text-body-md text-white/80 mb-6 italic">"Basé sur vos derniers résultats en Mathématiques, voici comment optimiser votre progression."</p>
+<ul class="space-y-4">
+<li class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" data-icon="bolt">bolt</span>
+</div>
+<p class="text-body-md"><strong class="text-primary-fixed-dim">Révision ciblée :</strong> Concentrez-vous sur les structures de données récursives ce soir. (Taux de succès : 65%)</p>
+</li>
+<li class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" data-icon="library_books">library_books</span>
+</div>
+<p class="text-body-md"><strong class="text-primary-fixed-dim">Ressource suggérée :</strong> Tutoriel vidéo sur les Hooks avancés (React).</p>
+</li>
+<li class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" data-icon="groups">groups</span>
+</div>
+<p class="text-body-md"><strong class="text-primary-fixed-dim">Conseil :</strong> Rejoignez le groupe d'étude 'Dev Web' pour le projet final.</p>
+</li>
+</ul>
+<div class="mt-8 flex justify-center">
+<button class="w-full py-3 border border-primary-fixed-dim text-primary-fixed-dim rounded-lg hover:bg-white/10 transition-colors font-semibold">
+                                    Ouvrir mon assistant IA
+                                </button>
+</div>
+</div>
+<!-- Abstract AI background effect -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl"></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-2 px-2 bg-surface border-t border-neutral-gray-200 shadow-sm">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-md text-label-md">Courses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="grade">grade</span>
+<span class="font-label-md text-label-md">Grades</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<!-- FAB (Floating Action Button) - Contextual to Home/Dashboard -->
+<button class="fixed right-6 bottom-20 lg:bottom-10 bg-primary text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:bg-brand-red-deep transition-all active:scale-90 z-40">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // In a real app, this would handle routing
+                // For now, it just shows a tactile feedback
+                this.classList.add('opacity-50');
+                setTimeout(() => this.classList.remove('opacity-50'), 200);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>École 221 - Mes Cours</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "neutral-gray-600": "#4A4D50",
+                    "on-background": "#291715",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#e7bdb8",
+                    "tertiary": "#595c5d",
+                    "on-primary-container": "#fffafa",
+                    "outline": "#926f6b",
+                    "on-primary": "#ffffff",
+                    "background": "#fff8f7",
+                    "primary-fixed": "#ffdad6",
+                    "surface": "#fff8f7",
+                    "secondary-container": "#e2e2e5",
+                    "on-secondary-fixed-variant": "#454749",
+                    "surface-variant": "#fddbd7",
+                    "tertiary-container": "#727475",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#5d3f3c",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#93000d",
+                    "on-secondary-container": "#636467",
+                    "surface-tint": "#c00014",
+                    "on-primary-fixed": "#410002",
+                    "neutral-gray-200": "#E9ECEF",
+                    "on-surface": "#291715",
+                    "secondary-fixed": "#e2e2e5",
+                    "surface-container-low": "#fff0ee",
+                    "primary-fixed-dim": "#ffb4ab",
+                    "inverse-on-surface": "#ffedea",
+                    "surface-bright": "#fff8f7",
+                    "surface-container-high": "#ffe2de",
+                    "primary": "#ba0013",
+                    "inverse-surface": "#402b29",
+                    "primary-container": "#e31e24",
+                    "surface-container": "#ffe9e6",
+                    "tertiary-fixed": "#e1e3e4",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-tertiary-fixed-variant": "#454748",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c5c7c8",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#fafbfc",
+                    "surface-dim": "#f4d2cf",
+                    "brand-red-light": "#FFEBEC",
+                    "brand-red-deep": "#B3181C",
+                    "on-tertiary-fixed": "#191c1d",
+                    "surface-container-highest": "#fddbd7",
+                    "secondary": "#5d5e61",
+                    "inverse-primary": "#ffb4ab",
+                    "error-container": "#ffdad6",
+                    "success-green": "#28A745"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "max-width": "1280px",
+                    "gutter": "24px",
+                    "base-unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "slogan-accent": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "slogan-accent": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .course-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .course-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col md:flex-row">
+<!-- Navigation Drawer (Desktop) -->
+<aside class="hidden lg:flex flex-col h-screen w-80 sticky top-0 bg-surface border-r border-neutral-gray-200 py-6 px-4 space-y-2">
+<div class="px-4 mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">École 221 Portal</h1>
+<p class="font-body-md text-body-md text-neutral-gray-600">Student ID: 221-9982</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-primary bg-brand-red-light font-bold border-r-4 border-primary" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-body-md text-body-md">My Courses</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-body-md text-body-md">Class Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-body-md text-body-md">Academic Grades</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-body-md text-body-md">Assignments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-body-md text-body-md">AI Insights</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-surface-container-low rounded-xl border border-neutral-gray-200">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold">JD</div>
+<div>
+<p class="font-body-md text-body-md font-semibold">Jean Dupont</p>
+<p class="text-xs text-neutral-gray-600">L3 Informatique</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopAppBar (Mobile & Tablet) -->
+<header class="w-full top-0 sticky z-40 bg-surface border-b border-neutral-gray-200 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-max-width mx-auto">
+<h2 class="font-headline-md text-headline-md font-bold text-primary lg:hidden">École 221</h2>
+<h2 class="hidden lg:block font-headline-md text-headline-md font-bold text-primary">Mes Cours</h2>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-brand-red-light rounded-full transition-colors">notifications</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-neutral-gray-200">
+<img class="w-full h-full object-cover" data-alt="A clean, professional portrait of a modern university student, shot in a bright, minimalist studio. The lighting is soft and neutral, reflecting a high-end educational environment. The student wears a simple professional outfit, suggesting focus and academic excellence. The overall color palette is dominated by whites and soft grays with subtle red accents in the background to align with the École 221 brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLrB95ggWdnF-KIt3kfJHrvWjvuo9lvtzidSlSxC0fGAFf2Nk17EkTOJ1ZyUAmEgGdonYG4WSun_xmIXzLQDAFxkywwhaW_mdCvAYUpFeb9kOPPi16d-939LCJDH3xRt0pcSMVnniPqM3dJTu5LUzKJ0rJ7fMCFHp_ASsqeHhetVxQF0VlhmFq14SeBR-UZcr31QDvL4Kyy_AxDcJVqwgi9qxVKeGhqYj4_OGG5WfjWpq9LC_JaxVrb8LbnCJk4YJRx7zSsTtcG1M"/>
+</div>
+</div>
+</header>
+<!-- Canvas / Content -->
+<div class="p-margin-mobile md:p-margin-desktop pb-24 md:pb-8 flex-1">
+<!-- Filter Section -->
+<section class="mb-8">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h3 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-1">Programme Académique</h3>
+<p class="font-body-md text-body-md text-neutral-gray-600">Gérez vos matières et accédez aux ressources pédagogiques.</p>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-primary text-white whitespace-nowrap">Tous les cours</button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-white border border-neutral-gray-200 text-neutral-gray-600 hover:bg-brand-red-light hover:border-primary transition-all whitespace-nowrap">Semestre 1</button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-white border border-neutral-gray-200 text-neutral-gray-600 hover:bg-brand-red-light hover:border-primary transition-all whitespace-nowrap">Semestre 2</button>
+</div>
+</div>
+</section>
+<!-- Courses Grid (Asymmetric / Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="course-card-hover bg-white border border-neutral-gray-200 rounded-xl p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-brand-red-light text-primary rounded-xl">
+<span class="material-symbols-outlined text-3xl">code</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-green-50 text-success-green font-label-md text-[10px] uppercase tracking-wider border border-green-100">En cours</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-2">Développement Web Avancé</h4>
+<p class="font-body-md text-body-md text-neutral-gray-600 mb-6">Pr. Amadou Diallo • Architecture Fullstack &amp; Performance</p>
+<div class="mt-auto">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-neutral-gray-600">Progression</span>
+<span class="font-label-md text-label-md font-bold text-primary">75%</span>
+</div>
+<div class="w-full bg-neutral-gray-200 h-1.5 rounded-full mb-6">
+<div class="bg-primary h-full rounded-full" style="width: 75%"></div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-neutral-gray-200">
+<div class="flex gap-2">
+<button class="p-2 text-neutral-gray-600 hover:text-primary transition-colors" title="Vidéos">
+<span class="material-symbols-outlined">video_library</span>
+</button>
+<button class="p-2 text-neutral-gray-600 hover:text-primary transition-colors" title="PDF">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</button>
+</div>
+<a class="font-label-md text-label-md font-bold text-primary uppercase tracking-widest" href="#">[ Voir Plus ]</a>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="course-card-hover bg-white border border-neutral-gray-200 rounded-xl p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+<span class="material-symbols-outlined text-3xl">database</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-green-50 text-success-green font-label-md text-[10px] uppercase tracking-wider border border-green-100">En cours</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-2">Big Data &amp; NoSQL</h4>
+<p class="font-body-md text-body-md text-neutral-gray-600 mb-6">Mme Fatou Sow • Traitement de données massives</p>
+<div class="mt-auto">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-neutral-gray-600">Progression</span>
+<span class="font-label-md text-label-md font-bold text-primary">40%</span>
+</div>
+<div class="w-full bg-neutral-gray-200 h-1.5 rounded-full mb-6">
+<div class="bg-primary h-full rounded-full" style="width: 40%"></div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-neutral-gray-200">
+<div class="flex gap-2">
+<button class="p-2 text-neutral-gray-600 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">video_library</span>
+</button>
+<button class="p-2 text-neutral-gray-600 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</button>
+</div>
+<a class="font-label-md text-label-md font-bold text-primary uppercase tracking-widest" href="#">[ Voir Plus ]</a>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="course-card-hover bg-white border border-neutral-gray-200 rounded-xl p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-purple-50 text-purple-600 rounded-xl">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-blue-50 text-blue-600 font-label-md text-[10px] uppercase tracking-wider border border-blue-100">À venir</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-2">Intelligence Artificielle</h4>
+<p class="font-body-md text-body-md text-neutral-gray-600 mb-6">Pr. Moussa Sy • Machine Learning &amp; Réseaux Neuraux</p>
+<div class="mt-auto">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-neutral-gray-600">Progression</span>
+<span class="font-label-md text-label-md font-bold text-primary">0%</span>
+</div>
+<div class="w-full bg-neutral-gray-200 h-1.5 rounded-full mb-6">
+<div class="bg-primary h-full rounded-full" style="width: 0%"></div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-neutral-gray-200">
+<div class="flex gap-2">
+<button class="p-2 text-neutral-gray-400 cursor-not-allowed">
+<span class="material-symbols-outlined">video_library</span>
+</button>
+<button class="p-2 text-neutral-gray-600 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</button>
+</div>
+<a class="font-label-md text-label-md font-bold text-primary uppercase tracking-widest" href="#">[ Voir Plus ]</a>
+</div>
+</div>
+</div>
+<!-- Card 4 (Larger Bento Style Item) -->
+<div class="md:col-span-2 lg:col-span-2 course-card-hover bg-white border border-neutral-gray-200 rounded-xl p-6 flex flex-col md:flex-row gap-6">
+<div class="md:w-1/3 h-48 md:h-full bg-surface-container-low rounded-xl relative overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A modern, abstract representation of cyber security and network protection. Visual elements include glowing data streams, interconnected nodes, and sleek digital shields. The aesthetic is high-tech and corporate, with a clean white background and deep red and steel blue highlights. Cinematic soft lighting enhances the professional and institutional atmosphere of École 221." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVWPIsuM_k2JnVcvRLejElozSwMXIkVjWS0jyIU71riDA-SzMzU3pC_e0Agty_ojpTYG5zp0cks85BuLbBg4lpdeBlg8NWEj-Hjg0oTXITrRVJ5-HGG0AXdKzKISldVhOE1rtE7PwBRagFOvmXi_PKWvOHw3wEIY0HSgKSyoI1th3_CML1ojKoZh1NBwERyyF_J97whK68Y7Hig8yZ9u6yJ9YMBefdoTSeofi1KPiDmlY6hVsEjnd4hMXP-jqKO7UxtunguWeTsx8"/>
+<div class="absolute inset-0 bg-primary/10"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-5xl opacity-80">security</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-headline-md text-headline-md text-on-surface">Sécurité des Systèmes</h4>
+<span class="px-3 py-1 rounded-full bg-orange-50 text-orange-600 font-label-md text-[10px] uppercase tracking-wider border border-orange-100">Examen Proche</span>
+</div>
+<p class="font-body-md text-body-md text-neutral-gray-600 mb-6">Mme Aissatou Fall • Cryptographie, Pare-feu &amp; Audit de sécurité. Ce module couvre les aspects critiques de la protection des données en entreprise.</p>
+<div class="mt-auto">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-neutral-gray-600">Progression du module</span>
+<span class="font-label-md text-label-md font-bold text-primary">92%</span>
+</div>
+<div class="w-full bg-neutral-gray-200 h-1.5 rounded-full mb-6">
+<div class="bg-primary h-full rounded-full" style="width: 92%"></div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-label-md text-label-md hover:bg-brand-red-deep transition-colors">
+<span class="material-symbols-outlined text-sm">play_circle</span>
+                                    Dernière Vidéo
+                                </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-neutral-gray-200 text-neutral-gray-600 rounded-lg font-label-md text-label-md hover:bg-neutral-gray-100 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                                    Supports PDF
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="course-card-hover bg-white border border-neutral-gray-200 rounded-xl p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-brand-red-light text-primary rounded-xl">
+<span class="material-symbols-outlined text-3xl">language</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-neutral-gray-100 text-neutral-gray-600 font-label-md text-[10px] uppercase tracking-wider border border-neutral-gray-200">Terminé</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-2">Anglais Technique</h4>
+<p class="font-body-md text-body-md text-neutral-gray-600 mb-6">Mr. John Smith • Communication Professionnelle</p>
+<div class="mt-auto">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-neutral-gray-600">Progression</span>
+<span class="font-label-md text-label-md font-bold text-success-green">100%</span>
+</div>
+<div class="w-full bg-neutral-gray-200 h-1.5 rounded-full mb-6">
+<div class="bg-success-green h-full rounded-full" style="width: 100%"></div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-neutral-gray-200">
+<div class="flex gap-2">
+<button class="p-2 text-neutral-gray-600 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">video_library</span>
+</button>
+<button class="p-2 text-neutral-gray-600 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</button>
+</div>
+<a class="font-label-md text-label-md font-bold text-primary uppercase tracking-widest" href="#">[ Archives ]</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-2 px-2 bg-surface border-t border-neutral-gray-200 shadow-sm">
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 dark:text-secondary-fixed-dim hover:text-primary transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-label-md text-[10px]">Courses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 dark:text-secondary-fixed-dim hover:text-primary transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-[10px]">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 dark:text-secondary-fixed-dim hover:text-primary transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">grade</span>
+<span class="font-label-md text-[10px]">Grades</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 dark:text-secondary-fixed-dim hover:text-primary transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-[10px]">Profile</span>
+</a>
+</nav>
+</main>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('.course-card-hover').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if (icon) icon.style.transform = 'scale(1.1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if (icon) icon.style.transform = 'scale(1)';
+            });
+        });
+
+        // Filter button behavior
+        const filterButtons = document.querySelectorAll('button.font-label-md');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                    b.classList.add('bg-white', 'text-neutral-gray-600', 'border-neutral-gray-200');
+                });
+                btn.classList.add('bg-primary', 'text-white');
+                btn.classList.remove('bg-white', 'text-neutral-gray-600', 'border-neutral-gray-200');
+            });
+        });
+    </script>
+</body></html>

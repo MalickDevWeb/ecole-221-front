@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestion des Devoirs | École 221</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-error": "#ffffff",
+                "neutral-gray-600": "#4A4D50",
+                "on-background": "#291715",
+                "secondary-fixed-dim": "#c6c6c9",
+                "on-error-container": "#93000a",
+                "outline-variant": "#e7bdb8",
+                "tertiary": "#595c5d",
+                "on-primary-container": "#fffafa",
+                "outline": "#926f6b",
+                "on-primary": "#ffffff",
+                "background": "#fff8f7",
+                "primary-fixed": "#ffdad6",
+                "surface": "#fff8f7",
+                "secondary-container": "#e2e2e5",
+                "on-secondary-fixed-variant": "#454749",
+                "surface-variant": "#fddbd7",
+                "tertiary-container": "#727475",
+                "surface-container-lowest": "#ffffff",
+                "on-surface-variant": "#5d3f3c",
+                "on-tertiary": "#ffffff",
+                "on-primary-fixed-variant": "#93000d",
+                "on-secondary-container": "#636467",
+                "surface-tint": "#c00014",
+                "on-primary-fixed": "#410002",
+                "neutral-gray-200": "#E9ECEF",
+                "on-surface": "#291715",
+                "secondary-fixed": "#e2e2e5",
+                "surface-container-low": "#fff0ee",
+                "primary-fixed-dim": "#ffb4ab",
+                "inverse-on-surface": "#ffedea",
+                "surface-bright": "#fff8f7",
+                "surface-container-high": "#ffe2de",
+                "primary": "#ba0013",
+                "inverse-surface": "#402b29",
+                "primary-container": "#e31e24",
+                "surface-container": "#ffe9e6",
+                "tertiary-fixed": "#e1e3e4",
+                "on-secondary-fixed": "#1a1c1e",
+                "on-tertiary-fixed-variant": "#454748",
+                "on-secondary": "#ffffff",
+                "tertiary-fixed-dim": "#c5c7c8",
+                "error": "#ba1a1a",
+                "on-tertiary-container": "#fafbfc",
+                "surface-dim": "#f4d2cf",
+                "brand-red-light": "#FFEBEC",
+                "brand-red-deep": "#B3181C",
+                "on-tertiary-fixed": "#191c1d",
+                "surface-container-highest": "#fddbd7",
+                "secondary": "#5d5e61",
+                "inverse-primary": "#ffb4ab",
+                "error-container": "#ffdad6",
+                "success-green": "#28A745"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "margin-mobile": "16px",
+                "margin-desktop": "32px",
+                "max-width": "1280px",
+                "gutter": "24px",
+                "base-unit": "4px"
+            },
+            "fontFamily": {
+                "headline-md": ["Hanken Grotesk"],
+                "title-lg": ["Inter"],
+                "body-lg": ["Inter"],
+                "display-lg": ["Hanken Grotesk"],
+                "headline-lg-mobile": ["Hanken Grotesk"],
+                "body-md": ["Inter"],
+                "label-md": ["Inter"],
+                "slogan-accent": ["Hanken Grotesk"],
+                "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "slogan-accent": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff8f7;
+            color: #291715;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e7bdb8;
+            border-radius: 10px;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-20 md:pb-0">
+<div class="flex h-screen overflow-hidden">
+<!-- Navigation Drawer (Desktop) -->
+<aside class="hidden lg:flex flex-col h-full w-80 bg-surface border-r border-neutral-gray-200 py-6 px-4 space-y-2 z-40">
+<div class="flex flex-col items-start px-4 mb-8">
+<span class="font-headline-md text-headline-md font-bold text-primary mb-1">École 221 Portal</span>
+<span class="text-label-md font-label-md text-neutral-gray-600 opacity-70">Academic Year 2023-24</span>
+<div class="mt-4 p-3 bg-surface-container-low rounded-xl w-full flex items-center gap-3">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A professional studio portrait of a young West African student with a friendly and determined expression. The lighting is soft and cinematic, with a clean minimalist background. He wears a smart casual academic sweater in charcoal gray. The overall aesthetic is high-end, modern, and corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgpLR12LjuYMwxZaII76ItiZ-RuMm0fwHl7t-gq69JCv5uvjx88AjEqkZLEClB-XKWwXoEkCz_ySRqXKVPMtQYDwIP7_O8ZZOc93FR3oPw2bJBskgVt6qbuq6C9YQATz9-7ncepaKoksjJIbBl8LlydI3NJC9it5P5_dXhOpB7-AlqZF5d3rD0epQfHxlXTU4ViUBrS25HZfnKmloqmZNzzo8QjBLFen2bDRacC-PG7VWuEj__xVOU_dZoiK5xUjDaoJ6WbQKP5L0"/>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface">Moussa Diop</span>
+<span class="text-label-md font-label-md text-neutral-gray-600">ID: 221-9982</span>
+</div>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary bg-brand-red-light font-bold border-r-4 border-primary font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>Assignments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>My Courses</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span>Class Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span>Academic Grades</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-neutral-gray-600 hover:bg-neutral-gray-200 transition-all font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span>AI Insights</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-y-auto custom-scrollbar">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface border-b border-neutral-gray-200 z-30">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-max-width mx-auto">
+<div class="flex items-center gap-3">
+<div class="lg:hidden w-10 h-10 rounded-full overflow-hidden bg-neutral-gray-200">
+<img class="w-full h-full object-cover" data-alt="A close-up studio headshot of a professional university student. The lighting is natural and bright, conveying intelligence and readiness. The background is a soft-focus library setting with warm tones. The aesthetic follows a modern, corporate education branding style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOt2KhD6ZQotDeU6ExHJPn9wRZmlkQbvceY_GDCOVpI3QyzB4gmH1ND0hv8UKvLUXI7I7bTVYaM7AtYWQx6bWuAB1_b_t3h8nVYedtEaK0pZhuHZ2mtSdRVD7vpcJQZ-629kRpuk4CzfeHlxQ9T28KjZLhrnURHp8VONuCyKQyJxZNn19wi70qybAsVGqb6tEta_MdodbddgVIUWQLRaHx7WjfU2h0jIPjhFaeU8GDa9eqOWAsI_saiimCM5WLOdmw47MLGhIBAB0"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Gestion des devoirs</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-primary hover:bg-brand-red-light transition-colors rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="px-margin-mobile md:px-margin-desktop py-8 max-w-max-width mx-auto w-full">
+<!-- Overview Stats & Urgent Notifications -->
+<div class="bento-grid mb-8">
+<div class="col-span-12 md:col-span-8 p-6 bg-white border border-neutral-gray-200 rounded-xl flex items-center justify-between relative overflow-hidden group">
+<div class="relative z-10">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-2">Bonjour Moussa,</h2>
+<p class="text-body-lg font-body-lg text-neutral-gray-600 max-w-md">Vous avez <span class="text-primary font-bold">3 devoirs</span> à rendre cette semaine. Ne laissez pas les dates limites vous surprendre.</p>
+</div>
+<div class="hidden md:block absolute right-[-20px] top-[-20px] opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[160px]">school</span>
+</div>
+<div class="flex gap-4 relative z-10">
+<div class="px-4 py-2 bg-brand-red-light rounded-lg border border-outline-variant flex flex-col items-center">
+<span class="text-headline-md font-headline-md text-primary">03</span>
+<span class="text-label-md font-label-md text-primary">À VENIR</span>
+</div>
+<div class="px-4 py-2 bg-surface-container-low rounded-lg border border-neutral-gray-200 flex flex-col items-center">
+<span class="text-headline-md font-headline-md text-on-surface">12</span>
+<span class="text-label-md font-label-md text-neutral-gray-600">REMPLIS</span>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 p-6 bg-primary-container text-on-primary-container rounded-xl flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-label-md font-label-md uppercase tracking-wider">Alerte Critique</span>
+</div>
+<h3 class="text-title-lg font-title-lg mb-1">Architecture Big Data</h3>
+<p class="text-body-md font-body-md opacity-90">Rapport de projet final attendu dans 14 heures.</p>
+</div>
+<button class="mt-4 w-full py-2 bg-white text-primary font-semibold rounded-lg hover:bg-neutral-gray-200 transition-colors">
+                            Soumettre maintenant
+                        </button>
+</div>
+</div>
+<!-- Assignment Management Section -->
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Left: Assignment List -->
+<div class="flex-1">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-headline-md font-headline-md">Liste des tâches</h2>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 bg-white border border-neutral-gray-200 rounded-lg text-body-md flex items-center gap-2 hover:bg-neutral-gray-200">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filtrer
+                                </button>
+<button class="px-3 py-1.5 bg-white border border-neutral-gray-200 rounded-lg text-body-md flex items-center gap-2 hover:bg-neutral-gray-200">
+<span class="material-symbols-outlined text-sm">sort</span> Trier
+                                </button>
+</div>
+</div>
+<!-- Assignment Cards -->
+<div class="space-y-4">
+<!-- Card 1: Pending High Priority -->
+<div class="bg-white border-l-4 border-l-primary border-y border-r border-neutral-gray-200 p-5 rounded-r-xl hover:shadow-md transition-shadow group">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-brand-red-light text-primary text-label-md px-2 py-0.5 rounded font-bold">HAUTE PRIORITÉ</span>
+<span class="text-neutral-gray-600 text-label-md font-medium">Informatique Avancée</span>
+</div>
+<h4 class="text-title-lg font-title-lg mb-1">Implémentation d'un Algorithme de Consensus</h4>
+<p class="text-body-md text-neutral-gray-600 line-clamp-1">Développer un module Rust simulant l'algorithme Raft pour un réseau distribué.</p>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="text-label-md font-bold">24 Oct, 23:59</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full text-label-md bg-surface-container-high text-on-surface-variant font-medium">À faire</span>
+<button class="p-1 text-neutral-gray-600 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-neutral-gray-100 flex justify-between items-center">
+<div class="flex -space-x-2">
+<img class="w-6 h-6 rounded-full border-2 border-white" data-alt="Close up of a classmate avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1-wqbbnv0rAXA_kel4--Du8dTV6kIrx-4I6wK4D92SxGgOPtlYnyhGl96wZGQCCYahyp7COWuXD0KVW4zFKOwCaSaN8I3c-CYm4ZqzsJWFBob_uGMubml5gVTIV_0c3psS4d0q_I9rnWOE13iDQ0DI-dKlyTWNMrKKibbxMEaqr0PEPKlaw0qel0n2K_F-KHxsJVYCTacRDS5DzAQcsQaG3lHsg88jfPS1giA-An760k8Q7pRITh4R4UDqv_Ppa3c-m-8raESfOI"/>
+<img class="w-6 h-6 rounded-full border-2 border-white" data-alt="Close up of another classmate avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP12V5fC_x6NCtD9xfR4Er_RessTAVGaR2_W4LWC1mZLIPo8VWj0KznOHXvzmlP2rIxv0n4zvmEv-Oz9_D-Pe1mP1WQ6SQGsKvTjPKpGJnAFBVQSmDXZQX9RIUR-6pWoOIOfKaCVKfGqwgLAd6xlCZGbDT4lXYa4QbGNXlS8gAUUXRjNfxIO3X0DHwIjnjG-lDEFVClpRwWLisFK0-aTTLcKqAi6qenrkW3AIwpNoo8fJPt7qhCkHmmEYhLxCV0x4jGyMhlFQfGqs"/>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-neutral-gray-200 flex items-center justify-center text-[10px] font-bold">+2</div>
+</div>
+<a class="text-primary font-bold text-label-md hover:underline" href="#">[ Voir Détails ]</a>
+</div>
+</div>
+<!-- Card 2: In Progress -->
+<div class="bg-white border-l-4 border-l-amber-400 border-y border-r border-neutral-gray-200 p-5 rounded-r-xl hover:shadow-md transition-shadow">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-amber-50 text-amber-600 text-label-md px-2 py-0.5 rounded font-bold">MOYENNE PRIORITÉ</span>
+<span class="text-neutral-gray-600 text-label-md font-medium">Data Science</span>
+</div>
+<h4 class="text-title-lg font-title-lg mb-1">Analyse Exploratoire des Ventes</h4>
+<p class="text-body-md text-neutral-gray-600 line-clamp-1">Nettoyage et visualisation d'un dataset de 50k transactions retail.</p>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<div class="flex items-center gap-2 text-neutral-gray-600">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="text-label-md font-bold">28 Oct, 18:00</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full text-label-md bg-amber-100 text-amber-700 font-medium">En cours</span>
+<button class="p-1 text-neutral-gray-600 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-neutral-gray-100 flex items-center gap-3">
+<div class="flex-1 h-1.5 bg-neutral-gray-200 rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-amber-400"></div>
+</div>
+<span class="text-label-md font-bold text-amber-700">75%</span>
+</div>
+</div>
+<!-- Card 3: Submitted -->
+<div class="bg-surface-container-low border-l-4 border-l-success-green border border-neutral-gray-200 p-5 rounded-r-xl opacity-80 hover:opacity-100 transition-all">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-green-50 text-success-green text-label-md px-2 py-0.5 rounded font-bold">FAIBLE PRIORITÉ</span>
+<span class="text-neutral-gray-600 text-label-md font-medium">Anglais Technique</span>
+</div>
+<h4 class="text-title-lg font-title-lg mb-1">Résumé d'Article: Green Computing</h4>
+<p class="text-body-md text-neutral-gray-600 line-clamp-1">Synthèse de 500 mots sur les nouveaux datacenters neutres en carbone.</p>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<div class="flex items-center gap-2 text-success-green">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-md font-bold">Soumis</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full text-label-md bg-green-100 text-success-green font-medium">Terminé</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Calendar & Recent Feedback -->
+<div class="lg:w-96 space-y-8">
+<!-- Mini Calendar Component -->
+<div class="bg-white border border-neutral-gray-200 rounded-xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-title-lg font-title-lg">Octobre 2023</h3>
+<div class="flex gap-1">
+<button class="p-1 hover:bg-neutral-gray-100 rounded"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="p-1 hover:bg-neutral-gray-100 rounded"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-y-4 text-center">
+<span class="text-label-md text-neutral-gray-600">L</span>
+<span class="text-label-md text-neutral-gray-600">M</span>
+<span class="text-label-md text-neutral-gray-600">M</span>
+<span class="text-label-md text-neutral-gray-600">J</span>
+<span class="text-label-md text-neutral-gray-600">V</span>
+<span class="text-label-md text-neutral-gray-600">S</span>
+<span class="text-label-md text-neutral-gray-600">D</span>
+<span class="py-2 text-body-md opacity-20">25</span>
+<span class="py-2 text-body-md opacity-20">26</span>
+<span class="py-2 text-body-md opacity-20">27</span>
+<span class="py-2 text-body-md opacity-20">28</span>
+<span class="py-2 text-body-md opacity-20">29</span>
+<span class="py-2 text-body-md opacity-20">30</span>
+<span class="py-2 text-body-md">1</span>
+<span class="py-2 text-body-md">2</span>
+<span class="py-2 text-body-md">3</span>
+<span class="py-2 text-body-md">4</span>
+<span class="py-2 text-body-md">5</span>
+<span class="py-2 text-body-md">6</span>
+<span class="py-2 text-body-md font-bold text-primary bg-brand-red-light rounded-full">24</span>
+<span class="py-2 text-body-md relative">25 <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-amber-400 rounded-full"></div></span>
+<span class="py-2 text-body-md">26</span>
+<span class="py-2 text-body-md">27</span>
+<span class="py-2 text-body-md relative">28 <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full"></div></span>
+</div>
+</div>
+<!-- Feedback Section -->
+<div class="bg-surface-container border border-neutral-gray-200 rounded-xl p-6 relative overflow-hidden">
+<h3 class="text-title-lg font-title-lg mb-4">Retours Récents</h3>
+<div class="space-y-4">
+<div class="flex gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A portrait of a senior male professor with glasses and a thoughtful expression. He is in a modern faculty office with shelves of academic journals in the background. The lighting is soft and natural. The image style is professional, high-end, and follows a prestigious university aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvL0Dx-B9TM3zFDMWDVz68mGFFH7W2fzpXijZpdNir_n5DLQ3AnvqMaIMpDEHlfDJ0IiaIxEi7MqUc04g9MNzao20MHNBBD75GIvDYnx2mA61u2RX4afu9M_AG6NqJlLCOz8Pl-oLiuUTQ4O6kHO1_cAAqjIUlBpUmmOj-hEjoYIT3Q-D3O-jxJ5W1AugJ3at7HUiUPmMdBaFgg2P95rbsyjpHOJ5wvIRa7H8hfBWPyYrXomtntpDJDsiipo1fkVviOjZz9PO9KPY"/>
+<div>
+<p class="text-body-md font-bold">Prof. Ndiaye <span class="font-normal text-neutral-gray-600">en Mathématiques</span></p>
+<p class="text-body-md italic mt-1">"Excellente rigueur dans la démonstration du TD3. Continuez ainsi."</p>
+<span class="text-label-md text-success-green font-bold mt-1 block">Note: 18/20</span>
+</div>
+</div>
+</div>
+<!-- Subtle Background Motif -->
+<div class="absolute -right-4 -bottom-4 opacity-5">
+<span class="material-symbols-outlined text-[100px]">chat</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-2 px-2 bg-surface border-t border-neutral-gray-200 shadow-sm">
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="text-label-md font-label-md">Courses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-label-md font-label-md">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">grade</span>
+<span class="text-label-md font-label-md">Grades</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<!-- FAB for adding assignment (Only on Desktop Dashboard-like view) -->
+<button class="hidden lg:flex fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full items-center justify-center shadow-lg hover:bg-brand-red-deep active:scale-90 transition-all z-40">
+<span class="material-symbols-outlined">add</span>
+</button>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('.assignment-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('translate-y-[-2px]');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('translate-y-[-2px]');
+            });
+        });
+
+        // Simple notification toggle simulation
+        const notifBtn = document.querySelector('button .material-symbols-outlined[data-icon="notifications"]');
+        if(notifBtn) {
+            notifBtn.parentElement.addEventListener('click', () => {
+                alert("Ouverture du centre de notifications...");
+            });
+        }
+    </script>
+</body></html>

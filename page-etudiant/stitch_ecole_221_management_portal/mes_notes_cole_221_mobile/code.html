@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>École 221 - Relevé de Notes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-error": "#ffffff",
+                "neutral-gray-600": "#4A4D50",
+                "on-background": "#291715",
+                "secondary-fixed-dim": "#c6c6c9",
+                "on-error-container": "#93000a",
+                "outline-variant": "#e7bdb8",
+                "tertiary": "#595c5d",
+                "on-primary-container": "#fffafa",
+                "outline": "#926f6b",
+                "on-primary": "#ffffff",
+                "background": "#fff8f7",
+                "primary-fixed": "#ffdad6",
+                "surface": "#fff8f7",
+                "secondary-container": "#e2e2e5",
+                "on-secondary-fixed-variant": "#454749",
+                "surface-variant": "#fddbd7",
+                "tertiary-container": "#727475",
+                "surface-container-lowest": "#ffffff",
+                "on-surface-variant": "#5d3f3c",
+                "on-tertiary": "#ffffff",
+                "on-primary-fixed-variant": "#93000d",
+                "on-secondary-container": "#636467",
+                "surface-tint": "#c00014",
+                "on-primary-fixed": "#410002",
+                "neutral-gray-200": "#E9ECEF",
+                "on-surface": "#291715",
+                "secondary-fixed": "#e2e2e5",
+                "surface-container-low": "#fff0ee",
+                "primary-fixed-dim": "#ffb4ab",
+                "inverse-on-surface": "#ffedea",
+                "surface-bright": "#fff8f7",
+                "surface-container-high": "#ffe2de",
+                "primary": "#ba0013",
+                "inverse-surface": "#402b29",
+                "primary-container": "#e31e24",
+                "surface-container": "#ffe9e6",
+                "tertiary-fixed": "#e1e3e4",
+                "on-secondary-fixed": "#1a1c1e",
+                "on-tertiary-fixed-variant": "#454748",
+                "on-secondary": "#ffffff",
+                "tertiary-fixed-dim": "#c5c7c8",
+                "error": "#ba1a1a",
+                "on-tertiary-container": "#fafbfc",
+                "surface-dim": "#f4d2cf",
+                "brand-red-light": "#FFEBEC",
+                "brand-red-deep": "#B3181C",
+                "on-tertiary-fixed": "#191c1d",
+                "surface-container-highest": "#fddbd7",
+                "secondary": "#5d5e61",
+                "inverse-primary": "#ffb4ab",
+                "error-container": "#ffdad6",
+                "success-green": "#28A745"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "margin-mobile": "16px",
+                "margin-desktop": "32px",
+                "max-width": "1280px",
+                "gutter": "24px",
+                "base-unit": "4px"
+            },
+            "fontFamily": {
+                "headline-md": ["Hanken Grotesk"],
+                "title-lg": ["Inter"],
+                "body-lg": ["Inter"],
+                "display-lg": ["Hanken Grotesk"],
+                "headline-lg-mobile": ["Hanken Grotesk"],
+                "body-md": ["Inter"],
+                "label-md": ["Inter"],
+                "slogan-accent": ["Hanken Grotesk"],
+                "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "slogan-accent": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #fff8f7;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .custom-chart-bar {
+            transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .bento-span-2 {
+            grid-column: span 2;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background pb-24">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface border-b border-neutral-gray-200">
+<div class="flex justify-between items-center px-margin-mobile py-4 w-full max-w-max-width mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young African university student in a modern educational setting. The student has a focused and confident expression, wearing a neutral-colored academic sweater. The background is a brightly lit, minimalist library with soft bokeh effects on white bookshelves. The lighting is high-key and corporate, aligning with a premium institution aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE_NdL2TcQnCVlp9rOlL8119ONjBgHopwRadzWcWquj96Lc5E1432VnpdxdRGkPLlQ_yIT8awr4-7oClIN6gGe5vhCCsq2WeyAoV5kHh095QfEK3wXj6gX92tcxwjnc53811p2mPBJ0pW2-jdZfg7XHdML6T7CSIJKfXzA2c2x-5TzxHyrziq4CPLrHy3bguXTe2NyF26-yxKtjkOnbwGRYR3ZiXtdIYbqSPQLWwT8VplzRpxnFt9BKQjMlQRPKgcdGer6mqhuOgY"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">École 221</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-brand-red-light transition-colors active:opacity-80">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-margin-mobile pt-6 space-y-6 max-w-md mx-auto">
+<!-- Academic Summary Card -->
+<section class="animate-fade-in" style="animation-delay: 0.1s;">
+<div class="bg-white border border-neutral-gray-200 rounded-xl p-5 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-md text-label-md text-neutral-gray-600 uppercase tracking-wider">Moyenne Générale</p>
+<h2 class="font-display-lg text-display-lg text-primary mt-1">16.42<span class="text-title-lg">/20</span></h2>
+</div>
+<div class="bg-success-green/10 text-success-green px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+<span class="font-label-md text-label-md">+0.8</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-neutral-gray-600">
+<span class="material-symbols-outlined text-[18px]" data-icon="workspace_premium">workspace_premium</span>
+<p class="font-body-md text-body-md italic">Rang: 3ème sur 45 élèves</p>
+</div>
+</div>
+</section>
+<!-- Grade Distribution Chart -->
+<section class="animate-fade-in" style="animation-delay: 0.2s;">
+<div class="bg-white border border-neutral-gray-200 rounded-xl p-5 shadow-sm">
+<h3 class="font-title-lg text-title-lg text-on-background mb-6">Répartition par Semestre</h3>
+<div class="flex items-end justify-around h-32 w-full gap-4 relative">
+<!-- Grid Lines -->
+<div class="absolute inset-x-0 top-0 border-t border-neutral-gray-200/50 w-full"></div>
+<div class="absolute inset-x-0 top-1/2 border-t border-neutral-gray-200/50 w-full"></div>
+<!-- Bars -->
+<div class="flex flex-col items-center flex-1">
+<div class="custom-chart-bar w-full bg-neutral-gray-200 rounded-t-lg" style="height: 65%;"></div>
+<span class="font-label-md text-label-md mt-2 text-neutral-gray-600">S1</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="custom-chart-bar w-full bg-primary-container rounded-t-lg" style="height: 82%;"></div>
+<span class="font-label-md text-label-md mt-2 text-primary font-bold">S2</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="custom-chart-bar w-full bg-neutral-gray-200 rounded-t-lg opacity-40" style="height: 0%;"></div>
+<span class="font-label-md text-label-md mt-2 text-neutral-gray-600 opacity-40">S3</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Detailed Grades List -->
+<section class="animate-fade-in" style="animation-delay: 0.3s;">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background">Relevé détaillé</h3>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1">
+                    FILTRER <span class="material-symbols-outlined text-[14px]" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+<div class="space-y-3">
+<!-- Course Item 1 -->
+<div class="bg-white border border-neutral-gray-200 rounded-xl p-4 flex items-center justify-between hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-brand-red-light flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg">Algorithmique</h4>
+<p class="font-label-md text-label-md text-neutral-gray-600">Coefficient: 4</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-on-background">18.5</p>
+<span class="font-label-md text-label-md px-2 py-0.5 rounded-full bg-success-green/10 text-success-green">Validé</span>
+</div>
+</div>
+<!-- Course Item 2 -->
+<div class="bg-white border border-neutral-gray-200 rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-brand-red-light flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg">Base de Données</h4>
+<p class="font-label-md text-label-md text-neutral-gray-600">Coefficient: 3</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-on-background">15.0</p>
+<span class="font-label-md text-label-md px-2 py-0.5 rounded-full bg-success-green/10 text-success-green">Validé</span>
+</div>
+</div>
+<!-- Course Item 3 -->
+<div class="bg-white border border-neutral-gray-200 rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-brand-red-light flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg">Anglais Tech.</h4>
+<p class="font-label-md text-label-md text-neutral-gray-600">Coefficient: 2</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-on-background">14.0</p>
+<span class="font-label-md text-label-md px-2 py-0.5 rounded-full bg-success-green/10 text-success-green">Validé</span>
+</div>
+</div>
+<!-- Course Item 4 -->
+<div class="bg-white border border-neutral-gray-200 rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-brand-red-light flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="calculate">calculate</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg">Maths Appliquées</h4>
+<p class="font-label-md text-label-md text-neutral-gray-600">Coefficient: 5</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-on-background">12.5</p>
+<span class="font-label-md text-label-md px-2 py-0.5 rounded-full bg-success-green/10 text-success-green">Validé</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Action -->
+<button class="w-full h-[48px] bg-primary-container text-on-primary-container rounded-xl font-title-lg flex items-center justify-center gap-2 active:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+            Télécharger le bulletin PDF
+        </button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-2 px-2 bg-surface border-t border-neutral-gray-200 shadow-sm">
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 hover:text-primary transition-transform active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 hover:text-primary transition-transform active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-md text-label-md">Courses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 hover:text-primary transition-transform active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 transition-transform active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="grade" style="font-variation-settings: 'FILL' 1;">grade</span>
+<span class="font-label-md text-label-md">Grades</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 hover:text-primary transition-transform active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Optional micro-interactions
+        document.querySelectorAll('.bg-white.border').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.1s ease';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple animation for bars on load
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.custom-chart-bar');
+            bars.forEach(bar => {
+                const finalHeight = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.height = finalHeight;
+                }, 300);
+            });
+        });
+    </script>
+</body></html>

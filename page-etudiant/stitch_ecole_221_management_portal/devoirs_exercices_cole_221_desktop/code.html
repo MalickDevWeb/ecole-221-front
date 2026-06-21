@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>École 221 - Centre de Travaux Académiques</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "neutral-gray-600": "#4A4D50",
+                    "on-background": "#291715",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#e7bdb8",
+                    "tertiary": "#595c5d",
+                    "on-primary-container": "#fffafa",
+                    "outline": "#926f6b",
+                    "on-primary": "#ffffff",
+                    "background": "#fff8f7",
+                    "primary-fixed": "#ffdad6",
+                    "surface": "#fff8f7",
+                    "secondary-container": "#e2e2e5",
+                    "on-secondary-fixed-variant": "#454749",
+                    "surface-variant": "#fddbd7",
+                    "tertiary-container": "#727475",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#5d3f3c",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#93000d",
+                    "on-secondary-container": "#636467",
+                    "surface-tint": "#c00014",
+                    "on-primary-fixed": "#410002",
+                    "neutral-gray-200": "#E9ECEF",
+                    "on-surface": "#291715",
+                    "secondary-fixed": "#e2e2e5",
+                    "surface-container-low": "#fff0ee",
+                    "primary-fixed-dim": "#ffb4ab",
+                    "inverse-on-surface": "#ffedea",
+                    "surface-bright": "#fff8f7",
+                    "surface-container-high": "#ffe2de",
+                    "primary": "#ba0013",
+                    "inverse-surface": "#402b29",
+                    "primary-container": "#e31e24",
+                    "surface-container": "#ffe9e6",
+                    "tertiary-fixed": "#e1e3e4",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-tertiary-fixed-variant": "#454748",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c5c7c8",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#fafbfc",
+                    "surface-dim": "#f4d2cf",
+                    "brand-red-light": "#FFEBEC",
+                    "brand-red-deep": "#B3181C",
+                    "on-tertiary-fixed": "#191c1d",
+                    "surface-container-highest": "#fddbd7",
+                    "secondary": "#5d5e61",
+                    "inverse-primary": "#ffb4ab",
+                    "error-container": "#ffdad6",
+                    "success-green": "#28A745"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "max-width": "1280px",
+                    "gutter": "24px",
+                    "base-unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "slogan-accent": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "slogan-accent": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kanban-column {
+            min-height: calc(100vh - 350px);
+        }
+        .drag-over {
+            border-color: #ba0013 !important;
+            background-color: #FFEBEC !important;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex">
+<!-- Side Navigation Shell -->
+<aside class="hidden md:flex flex-col h-screen py-8 px-4 gap-4 bg-surface-container-low border-r border-neutral-gray-200 w-64 fixed left-0 top-0 z-50">
+<div class="mb-6 px-2">
+<h1 class="font-slogan-accent text-slogan-accent text-brand-red-deep tracking-widest uppercase">Student Portal</h1>
+<p class="text-secondary font-label-md">Academic Year 2023-24</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:bg-secondary-container/50 hover:translate-x-1 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-bold rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">school</span>
+                My Courses
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:bg-secondary-container/50 hover:translate-x-1 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                Schedule
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:bg-secondary-container/50 hover:translate-x-1 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">grade</span>
+                Grades
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:bg-secondary-container/50 hover:translate-x-1 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">person</span>
+                Profile
+            </a>
+</nav>
+<div class="mt-auto space-y-2">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-brand-red-deep text-white rounded-lg font-label-md text-label-md active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+                AI Tutor Assistant
+            </button>
+<div class="pt-4 border-t border-neutral-gray-200">
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:bg-secondary-container/50 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:bg-secondary-container/50 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Logout
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 bg-background min-h-screen pb-20">
+<!-- Top Navigation Bar -->
+<header class="w-full top-0 sticky z-40 bg-surface border-b border-neutral-gray-200">
+<div class="flex justify-between items-center px-margin-desktop max-w-max-width mx-auto h-16">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary">École 221</span>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-secondary hover:text-primary font-body-md" href="#">Dashboard</a>
+<a class="text-primary border-b-2 border-primary font-bold pb-1 font-body-md" href="#">Courses</a>
+<a class="text-secondary hover:text-primary font-body-md" href="#">Schedule</a>
+<a class="text-secondary hover:text-primary font-body-md" href="#">Grades</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-gray-600">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-neutral-gray-200 rounded-lg text-body-md focus:ring-primary focus:border-primary outline-none transition-all w-64" placeholder="Rechercher un cours..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-secondary hover:bg-brand-red-light p-2 rounded-full transition-colors active:scale-95">notifications</button>
+<button class="material-symbols-outlined text-secondary hover:bg-brand-red-light p-2 rounded-full transition-colors active:scale-95">chat_bubble</button>
+<div class="h-8 w-8 rounded-full bg-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a diverse university student in a bright studio setting, soft cinematic lighting, professional photography style with a clean white background, reflecting a modern academic environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIfuy10sXjiXWDXxWTLqlJqlsBJzN5hhnXPAMevw6YeU5gLWWuV6gzfl2cUokSF42L2ngJQ1QZQqSB5yoDtNR1Yya2XEcJoMi4Zf72hFy36Qsmt3WQmD_aUqqA50DKN5XaJSmyNuQ5mk-QkEGpl8qzBrykvn3eiwThXwRo2Lz3y78TIPpiSpSuW-mUhdCJBCP5OmBmK2PZUebuzjZgI1SIHgI_iu5vceAeRJHB7quBS34mN2zdgHaYe1IV-gusAb0z7RnTQDXOYpE"/>
+</div>
+</div>
+</div>
+</header>
+<section class="max-w-max-width mx-auto px-margin-desktop py-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Gestion des Travaux Académiques</h2>
+<p class="text-on-surface-variant font-body-lg max-w-2xl mt-2">Gérez vos soumissions, suivez vos échéances et optimisez votre temps avec l'analyse prédictive IA.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex bg-surface-container-high rounded-lg p-1">
+<button class="p-2 rounded bg-white shadow-sm text-primary flex items-center justify-center" id="view-kanban-btn">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="p-2 rounded text-secondary hover:text-primary flex items-center justify-center" id="view-list-btn">
+<span class="material-symbols-outlined">format_list_bulleted</span>
+</button>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md flex items-center gap-2 hover:bg-brand-red-deep transition-colors active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-sm">add</span>
+                        Nouvelle Soumission
+                    </button>
+</div>
+</div>
+<!-- AI Insights Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-8">
+<div class="md:col-span-3 bg-primary-container text-on-primary-container p-6 rounded-xl flex items-center justify-between relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-md uppercase tracking-wider opacity-90">AI Workload Insight</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Charge de travail élevée prévue pour la semaine 12</h3>
+<p class="font-body-md opacity-85 max-w-lg">Nous prévoyons un pic de 24h de travail personnel. Nous vous suggérons de commencer le "Projet Web Avancé" dès aujourd'hui pour lisser votre effort.</p>
+<div class="mt-4 flex gap-4">
+<div class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-lg">
+<span class="block text-2xl font-bold">85%</span>
+<span class="text-[10px] uppercase opacity-70">Saturation</span>
+</div>
+<div class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-lg">
+<span class="block text-2xl font-bold">3</span>
+<span class="text-[10px] uppercase opacity-70">Deadlines</span>
+</div>
+</div>
+</div>
+<div class="absolute right-0 top-0 h-full w-1/3 pointer-events-none opacity-20 group-hover:scale-110 transition-transform duration-700">
+
+</div>
+</div>
+<div class="bg-white border border-neutral-gray-200 p-6 rounded-xl flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-secondary uppercase">Moyenne de Classe</span>
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<div>
+<span class="text-4xl font-bold text-primary">15.4</span>
+<span class="text-on-surface-variant font-label-md ml-1">/ 20</span>
+</div>
+<div class="mt-4 pt-4 border-t border-neutral-gray-200">
+<p class="text-secondary text-label-md">Vous êtes dans le top 15%</p>
+</div>
+</div>
+</div>
+<!-- Advanced Filters Bar -->
+<div class="bg-white border border-neutral-gray-200 rounded-xl p-4 mb-8 flex flex-wrap items-center gap-4">
+<div class="flex-1 min-w-[200px] relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-gray-600 text-sm">filter_list</span>
+<select class="w-full pl-10 pr-4 py-2 bg-transparent border-none focus:ring-0 text-body-md appearance-none cursor-pointer">
+<option>Tous les cours</option>
+<option>Développement Fullstack</option>
+<option>Data Science</option>
+<option>UI/UX Design</option>
+<option>Marketing Digital</option>
+</select>
+</div>
+<div class="h-6 w-px bg-neutral-gray-200 hidden md:block"></div>
+<div class="flex items-center gap-2">
+<span class="text-label-md text-secondary font-medium">Priorité:</span>
+<div class="flex gap-1">
+<button class="px-3 py-1 text-label-md rounded-full bg-brand-red-light text-primary border border-primary">Toutes</button>
+<button class="px-3 py-1 text-label-md rounded-full bg-surface-container-low text-secondary hover:bg-brand-red-light transition-colors">Haute</button>
+<button class="px-3 py-1 text-label-md rounded-full bg-surface-container-low text-secondary hover:bg-brand-red-light transition-colors">Normale</button>
+</div>
+</div>
+<div class="h-6 w-px bg-neutral-gray-200 hidden md:block"></div>
+<div class="flex items-center gap-4 ml-auto">
+<div class="flex items-center gap-2">
+<span class="text-label-md text-secondary">Trier par:</span>
+<button class="flex items-center gap-1 text-body-md font-medium text-on-surface">
+                            Date d'échéance
+                            <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Kanban Board Container -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="kanban-view">
+<!-- A Faire -->
+<div class="kanban-column flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-neutral-gray-600"></span>
+<h4 class="font-title-lg text-title-lg">À Faire</h4>
+<span class="text-label-md bg-neutral-gray-200 px-2 py-0.5 rounded-full text-secondary">3</span>
+</div>
+<button class="material-symbols-outlined text-secondary hover:text-primary">more_horiz</button>
+</div>
+<!-- Task Card 1 -->
+<div class="bg-white border border-neutral-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow group cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<span class="bg-brand-red-light text-primary text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">UI/UX Design</span>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">edit</span>
+</div>
+<h5 class="font-title-lg text-on-surface mb-2">Wireframing Dashboard Portal</h5>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-4">Créer les wireframes basse fidélité pour le module de gestion des notes.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-error text-label-md font-bold">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                                2 jours restants
+                            </div>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-secondary-container flex items-center justify-center text-[10px] font-bold">JD</div>
+</div>
+</div>
+</div>
+<!-- Task Card 2 -->
+<div class="bg-white border border-neutral-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow group cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<span class="bg-surface-container-high text-on-surface-variant text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Marketing</span>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">edit</span>
+</div>
+<h5 class="font-title-lg text-on-surface mb-2">Analyse de Marché EdTech</h5>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-4">Étude comparative des plateformes LMS majeures en Afrique de l'Ouest.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-secondary text-label-md">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                                12 Oct
+                            </div>
+</div>
+</div>
+</div>
+<!-- En Cours / Dépôt -->
+<div class="kanban-column flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<h4 class="font-title-lg text-title-lg">En Cours / Dépôt</h4>
+<span class="text-label-md bg-primary-container/20 text-primary px-2 py-0.5 rounded-full font-bold">1</span>
+</div>
+<button class="material-symbols-outlined text-secondary hover:text-primary">more_horiz</button>
+</div>
+<!-- Drag & Drop Card -->
+<div class="bg-white border-2 border-dashed border-neutral-gray-200 p-6 rounded-xl flex flex-col items-center justify-center text-center hover:border-primary transition-all group cursor-pointer bg-surface-container-lowest" id="drop-zone">
+<div class="w-12 h-12 bg-brand-red-light rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary">upload_file</span>
+</div>
+<h5 class="font-title-lg text-on-surface mb-1">Dépôt Actif : Algo &amp; Data</h5>
+<p class="text-label-md text-on-surface-variant mb-4">Glissez votre PDF ou ZIP ici pour soumettre le TP n°4.</p>
+<button class="text-primary font-label-md hover:underline">[ Parcourir les fichiers ]</button>
+</div>
+<!-- Ongoing Task 1 -->
+<div class="bg-white border-l-4 border-l-primary border-y border-r border-neutral-gray-200 p-4 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<span class="bg-primary-container/10 text-primary text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Algo &amp; Structure</span>
+<span class="text-label-md text-primary font-bold">65%</span>
+</div>
+<h5 class="font-title-lg text-on-surface mb-2">TP Arbres Binaires</h5>
+<div class="w-full bg-neutral-gray-200 h-1 rounded-full mb-4">
+<div class="bg-primary h-1 rounded-full" style="width: 65%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-label-md text-secondary">Dernière modif: Il y a 2h</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Soumis / Terminé -->
+<div class="kanban-column flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-success-green"></span>
+<h4 class="font-title-lg text-title-lg">Soumis</h4>
+<span class="text-label-md bg-success-green/20 text-success-green px-2 py-0.5 rounded-full font-bold">2</span>
+</div>
+<button class="material-symbols-outlined text-secondary hover:text-primary">more_horiz</button>
+</div>
+<!-- Completed Card 1 -->
+<div class="bg-surface-container-low border border-neutral-gray-200 p-4 rounded-xl opacity-80 hover:opacity-100 transition-opacity cursor-pointer grayscale-[0.5] hover:grayscale-0">
+<div class="flex justify-between items-center mb-3">
+<span class="bg-neutral-gray-200 text-neutral-gray-600 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Base de Données</span>
+<span class="material-symbols-outlined text-success-green">check_circle</span>
+</div>
+<h5 class="font-title-lg text-on-surface mb-1 line-through opacity-50">Requêtes SQL Avancées</h5>
+<p class="text-label-md text-success-green font-bold">Note: 18/20</p>
+</div>
+<!-- Completed Card 2 -->
+<div class="bg-surface-container-low border border-neutral-gray-200 p-4 rounded-xl opacity-80 hover:opacity-100 transition-opacity cursor-pointer grayscale-[0.5] hover:grayscale-0">
+<div class="flex justify-between items-center mb-3">
+<span class="bg-neutral-gray-200 text-neutral-gray-600 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Anglais Pro</span>
+<span class="material-symbols-outlined text-success-green">check_circle</span>
+</div>
+<h5 class="font-title-lg text-on-surface mb-1 line-through opacity-50">Presentation Pitch</h5>
+<p class="text-label-md text-secondary italic">En attente de correction</p>
+</div>
+</div>
+</div>
+<!-- Detailed List View (Hidden by Default) -->
+<div class="hidden bg-white border border-neutral-gray-200 rounded-xl overflow-hidden" id="list-view">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="p-4 font-label-md text-secondary opacity-50 uppercase">Travail</th>
+<th class="p-4 font-label-md text-secondary opacity-50 uppercase">Cours</th>
+<th class="p-4 font-label-md text-secondary opacity-50 uppercase">Priorité</th>
+<th class="p-4 font-label-md text-secondary opacity-50 uppercase">Échéance</th>
+<th class="p-4 font-label-md text-secondary opacity-50 uppercase">Status</th>
+<th class="p-4 font-label-md text-secondary opacity-50 uppercase text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-neutral-gray-200">
+<tr class="hover:bg-brand-red-light/20 transition-colors">
+<td class="p-4">
+<div class="font-body-md font-bold text-on-surface">Wireframing Dashboard Portal</div>
+<div class="text-label-md text-on-surface-variant">Module UX Avancé</div>
+</td>
+<td class="p-4">
+<span class="text-label-md bg-surface-container-high px-2 py-1 rounded">UI/UX Design</span>
+</td>
+<td class="p-4">
+<span class="flex items-center gap-1 text-label-md text-error font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Haute
+                                </span>
+</td>
+<td class="p-4 text-body-md text-on-surface-variant">Dans 2 jours</td>
+<td class="p-4">
+<span class="text-label-md text-secondary border border-secondary px-2 py-1 rounded">À Faire</span>
+</td>
+<td class="p-4 text-right">
+<button class="text-primary font-bold text-label-md hover:underline">Ouvrir</button>
+</td>
+</tr>
+<tr class="hover:bg-brand-red-light/20 transition-colors">
+<td class="p-4">
+<div class="font-body-md font-bold text-on-surface">TP Arbres Binaires</div>
+<div class="text-label-md text-on-surface-variant">Programmation C++</div>
+</td>
+<td class="p-4">
+<span class="text-label-md bg-surface-container-high px-2 py-1 rounded">Algo</span>
+</td>
+<td class="p-4">
+<span class="flex items-center gap-1 text-label-md text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Normale
+                                </span>
+</td>
+<td class="p-4 text-body-md text-on-surface-variant">Ce soir</td>
+<td class="p-4">
+<span class="text-label-md text-primary bg-brand-red-light px-2 py-1 rounded font-bold">En cours</span>
+</td>
+<td class="p-4 text-right">
+<button class="text-primary font-bold text-label-md hover:underline">Déposer</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full mt-auto bg-surface-container-highest border-t border-neutral-gray-200 z-50">
+<div class="flex flex-col md:flex-row justify-between items-center py-8 px-margin-desktop max-w-max-width mx-auto">
+<div class="flex flex-col gap-2">
+<span class="font-headline-md text-headline-md text-primary">École 221</span>
+<p class="text-on-surface-variant/70 font-label-md">© 2024 École 221. All rights reserved.</p>
+</div>
+<div class="flex gap-6 mt-6 md:mt-0">
+<a class="text-on-surface-variant/70 hover:text-primary transition-colors font-label-md" href="#">Support</a>
+<a class="text-on-surface-variant/70 hover:text-primary transition-colors font-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant/70 hover:text-primary transition-colors font-label-md" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<!-- Mobile Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface shadow-2xl flex justify-around items-center h-16 px-4 z-[60]">
+<a class="flex flex-col items-center text-secondary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center text-primary font-bold" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="text-[10px]">Courses</span>
+</a>
+<a class="flex flex-col items-center text-secondary" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[10px]">Schedule</span>
+</a>
+<a class="flex flex-col items-center text-secondary" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        // Tab switching logic
+        const kanbanView = document.getElementById('kanban-view');
+        const listView = document.getElementById('list-view');
+        const kanbanBtn = document.getElementById('view-kanban-btn');
+        const listBtn = document.getElementById('view-list-btn');
+
+        kanbanBtn.addEventListener('click', () => {
+            kanbanView.classList.remove('hidden');
+            listView.classList.add('hidden');
+            kanbanBtn.classList.add('bg-white', 'shadow-sm', 'text-primary');
+            kanbanBtn.classList.remove('text-secondary');
+            listBtn.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+            listBtn.classList.add('text-secondary');
+        });
+
+        listBtn.addEventListener('click', () => {
+            kanbanView.classList.add('hidden');
+            listView.classList.remove('hidden');
+            listBtn.classList.add('bg-white', 'shadow-sm', 'text-primary');
+            listBtn.classList.remove('text-secondary');
+            kanbanBtn.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+            kanbanBtn.classList.add('text-secondary');
+        });
+
+        // Drag & Drop simulation
+        const dropZone = document.getElementById('drop-zone');
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.add('drag-over'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.remove('drag-over'), false);
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            if(files.length > 0) {
+                alert(`Merci ! Le fichier "${files[0].name}" est prêt à être soumis.`);
+            }
+        });
+
+        // Simple task card interactions
+        document.querySelectorAll('.kanban-column > div:not(:first-child)').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.1s';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>École 221 - Emploi du Temps</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "neutral-gray-600": "#4A4D50",
+                    "on-background": "#291715",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#e7bdb8",
+                    "tertiary": "#595c5d",
+                    "on-primary-container": "#fffafa",
+                    "outline": "#926f6b",
+                    "on-primary": "#ffffff",
+                    "background": "#fff8f7",
+                    "primary-fixed": "#ffdad6",
+                    "surface": "#fff8f7",
+                    "secondary-container": "#e2e2e5",
+                    "on-secondary-fixed-variant": "#454749",
+                    "surface-variant": "#fddbd7",
+                    "tertiary-container": "#727475",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#5d3f3c",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#93000d",
+                    "on-secondary-container": "#636467",
+                    "surface-tint": "#c00014",
+                    "on-primary-fixed": "#410002",
+                    "neutral-gray-200": "#E9ECEF",
+                    "on-surface": "#291715",
+                    "secondary-fixed": "#e2e2e5",
+                    "surface-container-low": "#fff0ee",
+                    "primary-fixed-dim": "#ffb4ab",
+                    "inverse-on-surface": "#ffedea",
+                    "surface-bright": "#fff8f7",
+                    "surface-container-high": "#ffe2de",
+                    "primary": "#ba0013",
+                    "inverse-surface": "#402b29",
+                    "primary-container": "#e31e24",
+                    "surface-container": "#ffe9e6",
+                    "tertiary-fixed": "#e1e3e4",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-tertiary-fixed-variant": "#454748",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c5c7c8",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#fafbfc",
+                    "surface-dim": "#f4d2cf",
+                    "brand-red-light": "#FFEBEC",
+                    "brand-red-deep": "#B3181C",
+                    "on-tertiary-fixed": "#191c1d",
+                    "surface-container-highest": "#fddbd7",
+                    "secondary": "#5d5e61",
+                    "inverse-primary": "#ffb4ab",
+                    "error-container": "#ffdad6",
+                    "success-green": "#28A745"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "max-width": "1280px",
+                    "gutter": "24px",
+                    "base-unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "slogan-accent": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "slogan-accent": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .live-indicator::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #28A745;
+            border-radius: 50%;
+            top: 50%;
+            right: -12px;
+            transform: translateY(-50%);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; transform: translateY(-50%) scale(1); }
+            50% { opacity: 0.5; transform: translateY(-50%) scale(1.2); }
+            100% { opacity: 1; transform: translateY(-50%) scale(1); }
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-40 bg-surface border-b border-neutral-gray-200">
+<div class="flex justify-between items-center px-margin-mobile py-4 w-full max-w-max-width mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="A professional student profile portrait, high-quality photography, clean corporate lighting, neutral background, reflecting a modern academic environment at École 221. The student is smiling slightly, wearing a neat business-casual outfit that matches the brand's sophisticated and reliable institutional identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoUxGWUbUlpHcv_ttFmvdg8hXWN42edOZcne4dadleMK2GDenpxygK7DVhiwIstSitHZqQxiQw10wSC8Ovx8jQfWXxvFvIiQpFQIEE61wDSsoIt8JPavs6Z0FQgNl8h5M4v71Kko5792TRJNUNWFey_UXaEs9W_PbxkU7g9iOSG_yAqAHntQ-gdaLs_xuxgqCCeXh-HIsNPBrOn5fFuAC5bZeVrWnjqyB3IdgVtGui1wtWwskHMsGQNCcybeTveHPVqNLX90iZAUo"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">École 221</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-brand-red-light rounded-full transition-colors active:opacity-80">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-margin-mobile mt-6">
+<!-- Date Selector -->
+<div class="mb-8">
+<div class="flex justify-between items-end mb-4">
+<div>
+<p class="font-label-md text-label-md text-neutral-gray-600 uppercase tracking-widest">Novembre 2023</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Mon Programme</h2>
+</div>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full border border-neutral-gray-200 flex items-center justify-center text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-full border border-neutral-gray-200 flex items-center justify-center text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-3 overflow-x-auto hide-scrollbar py-2">
+<!-- Day Items -->
+<button class="flex-shrink-0 w-14 h-20 flex flex-col items-center justify-center rounded-xl bg-surface border border-neutral-gray-200">
+<span class="font-label-md text-label-md text-neutral-gray-600">LUN</span>
+<span class="font-title-lg text-title-lg mt-1">13</span>
+</button>
+<button class="flex-shrink-0 w-14 h-20 flex flex-col items-center justify-center rounded-xl bg-primary-container text-on-primary-container shadow-md">
+<span class="font-label-md text-label-md opacity-80">MAR</span>
+<span class="font-title-lg text-title-lg mt-1">14</span>
+</button>
+<button class="flex-shrink-0 w-14 h-20 flex flex-col items-center justify-center rounded-xl bg-surface border border-neutral-gray-200">
+<span class="font-label-md text-label-md text-neutral-gray-600">MER</span>
+<span class="font-title-lg text-title-lg mt-1">15</span>
+</button>
+<button class="flex-shrink-0 w-14 h-20 flex flex-col items-center justify-center rounded-xl bg-surface border border-neutral-gray-200">
+<span class="font-label-md text-label-md text-neutral-gray-600">JEU</span>
+<span class="font-title-lg text-title-lg mt-1">16</span>
+</button>
+<button class="flex-shrink-0 w-14 h-20 flex flex-col items-center justify-center rounded-xl bg-surface border border-neutral-gray-200">
+<span class="font-label-md text-label-md text-neutral-gray-600">VEN</span>
+<span class="font-title-lg text-title-lg mt-1">17</span>
+</button>
+<button class="flex-shrink-0 w-14 h-20 flex flex-col items-center justify-center rounded-xl bg-surface border border-neutral-gray-200">
+<span class="font-label-md text-label-md text-neutral-gray-600">SAM</span>
+<span class="font-title-lg text-title-lg mt-1">18</span>
+</button>
+</div>
+</div>
+<!-- Schedule List -->
+<div class="relative space-y-6">
+<!-- Timeline vertical line -->
+<div class="absolute left-[15px] top-4 bottom-4 w-px bg-neutral-gray-200 z-0"></div>
+<!-- Course Card 1: Past -->
+<div class="flex gap-6 items-start relative z-10 opacity-60">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-neutral-gray-200 flex items-center justify-center border-4 border-background">
+<span class="material-symbols-outlined text-sm text-neutral-gray-600">check</span>
+</div>
+<div class="flex-grow bg-white p-4 rounded-xl border border-neutral-gray-200 shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-neutral-gray-600">08:30 - 10:30</span>
+<span class="bg-neutral-gray-200 text-neutral-gray-600 px-2 py-0.5 rounded text-[10px] font-bold uppercase">Terminé</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Architecture logicielle</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">location_on</span>
+<span class="font-body-md text-body-md text-neutral-gray-600">Salle 302</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">person</span>
+<span class="font-body-md text-body-md text-neutral-gray-600">M. Diallo</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 2: LIVE -->
+<div class="flex gap-6 items-start relative z-10">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container flex items-center justify-center border-4 border-background shadow-lg">
+<span class="material-symbols-outlined text-sm text-on-primary-container" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div class="flex-grow bg-white p-4 rounded-xl border-2 border-primary-container shadow-md">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-primary font-bold">11:00 - 13:00</span>
+<div class="relative inline-block pr-4">
+<span class="bg-success-green text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase live-indicator">En Cours</span>
+</div>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Data Science &amp; Big Data</h3>
+<div class="flex items-center gap-4 mb-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">location_on</span>
+<span class="font-body-md text-body-md text-neutral-gray-600">Labo 10</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">person</span>
+<span class="font-body-md text-body-md text-neutral-gray-600">Mme. Sow</span>
+</div>
+</div>
+<button class="w-full py-2 bg-primary text-white rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-sm">assignment</span>
+                        Accéder au support de cours
+                    </button>
+</div>
+</div>
+<!-- Course Card 3: Upcoming -->
+<div class="flex gap-6 items-start relative z-10">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-white flex items-center justify-center border-4 border-neutral-gray-200">
+<div class="w-2 h-2 rounded-full bg-neutral-gray-200"></div>
+</div>
+<div class="flex-grow bg-white p-4 rounded-xl border border-neutral-gray-200 shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-neutral-gray-600">14:30 - 16:30</span>
+<span class="bg-brand-red-light text-primary px-2 py-0.5 rounded text-[10px] font-bold uppercase">À suivre</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Gestion de projet Agile</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">location_on</span>
+<span class="font-body-md text-body-md text-neutral-gray-600">Salle 204</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">person</span>
+<span class="font-body-md text-body-md text-neutral-gray-600">M. Kane</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 4: Upcoming -->
+<div class="flex gap-6 items-start relative z-10">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-white flex items-center justify-center border-4 border-neutral-gray-200">
+<div class="w-2 h-2 rounded-full bg-neutral-gray-200"></div>
+</div>
+<div class="flex-grow bg-white p-4 rounded-xl border border-neutral-gray-200 shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-neutral-gray-600">17:00 - 18:30</span>
+<span class="bg-brand-red-light text-primary px-2 py-0.5 rounded text-[10px] font-bold uppercase">À suivre</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Anglais Technique</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">location_on</span>
+<span class="font-body-md text-body-md text-neutral-gray-600">Amphi A</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">person</span>
+<span class="font-body-md text-body-md text-neutral-gray-600">Mme. Fall</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Weekly Summary CTA -->
+<div class="mt-8 p-6 bg-brand-red-deep rounded-2xl relative overflow-hidden text-white shadow-xl">
+<div class="relative z-10">
+<h4 class="font-headline-md text-headline-md mb-2">Récapitulatif Hebdomadaire</h4>
+<p class="font-body-md text-body-md opacity-90 mb-4">Vous avez 18 heures de cours cette semaine. Restez organisé !</p>
+<button class="bg-white text-brand-red-deep px-4 py-2 rounded-lg font-title-lg text-title-lg active:opacity-80 transition-opacity">
+                    Voir Tout le mois
+                </button>
+</div>
+<!-- Abstract background shape -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-2 px-2 bg-surface border-t border-neutral-gray-200 shadow-sm">
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 hover:text-primary transition-all scale-95" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 hover:text-primary transition-all scale-95" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md text-label-md">Courses</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 hover:text-primary transition-all scale-95" href="#">
+<span class="material-symbols-outlined">grade</span>
+<span class="font-label-md text-label-md">Grades</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-gray-600 hover:text-primary transition-all scale-95" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Scale down effect on cards when touched
+        document.querySelectorAll('.bg-white').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.classList.add('scale-[0.99]', 'transition-transform');
+            });
+            card.addEventListener('touchend', () => {
+                card.classList.remove('scale-[0.99]');
+            });
+        });
+
+        // Simple day selector logic
+        const dayButtons = document.querySelectorAll('.flex-shrink-0.w-14.h-20');
+        dayButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                dayButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-md');
+                    b.classList.add('bg-surface', 'border', 'border-neutral-gray-200');
+                    b.querySelector('.text-label-md').classList.add('text-neutral-gray-600');
+                    b.querySelector('.text-label-md').classList.remove('opacity-80');
+                });
+                btn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-md');
+                btn.classList.remove('bg-surface', 'border', 'border-neutral-gray-200');
+                btn.querySelector('.text-label-md').classList.remove('text-neutral-gray-600');
+                btn.querySelector('.text-label-md').classList.add('opacity-80');
+            });
+        });
+    </script>
+</body></html>

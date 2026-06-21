@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>École 221 - Catalogue des Cours</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Hanken Grotesk & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Shared Components Logic & Style Guidance Integration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "neutral-gray-600": "#4A4D50",
+                    "on-background": "#291715",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#e7bdb8",
+                    "tertiary": "#595c5d",
+                    "on-primary-container": "#fffafa",
+                    "outline": "#926f6b",
+                    "on-primary": "#ffffff",
+                    "background": "#fff8f7",
+                    "primary-fixed": "#ffdad6",
+                    "surface": "#fff8f7",
+                    "secondary-container": "#e2e2e5",
+                    "on-secondary-fixed-variant": "#454749",
+                    "surface-variant": "#fddbd7",
+                    "tertiary-container": "#727475",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#5d3f3c",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#93000d",
+                    "on-secondary-container": "#636467",
+                    "surface-tint": "#c00014",
+                    "on-primary-fixed": "#410002",
+                    "neutral-gray-200": "#E9ECEF",
+                    "on-surface": "#291715",
+                    "secondary-fixed": "#e2e2e5",
+                    "surface-container-low": "#fff0ee",
+                    "primary-fixed-dim": "#ffb4ab",
+                    "inverse-on-surface": "#ffedea",
+                    "surface-bright": "#fff8f7",
+                    "surface-container-high": "#ffe2de",
+                    "primary": "#ba0013",
+                    "inverse-surface": "#402b29",
+                    "primary-container": "#e31e24",
+                    "surface-container": "#ffe9e6",
+                    "tertiary-fixed": "#e1e3e4",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-tertiary-fixed-variant": "#454748",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c5c7c8",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#fafbfc",
+                    "surface-dim": "#f4d2cf",
+                    "brand-red-light": "#FFEBEC",
+                    "brand-red-deep": "#B3181C",
+                    "on-tertiary-fixed": "#191c1d",
+                    "surface-container-highest": "#fddbd7",
+                    "secondary": "#5d5e61",
+                    "inverse-primary": "#ffb4ab",
+                    "error-container": "#ffdad6",
+                    "success-green": "#28A745"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "max-width": "1280px",
+                    "gutter": "24px",
+                    "base-unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "slogan-accent": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "slogan-accent": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E9ECEF;
+            border-radius: 10px;
+        }
+        .program-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .program-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopNavBar (Shared Component) -->
+<header class="w-full top-0 sticky bg-surface border-b border-neutral-gray-200 z-50">
+<nav class="flex justify-between items-center px-margin-desktop max-w-max-width mx-auto h-16">
+<div class="font-headline-md text-headline-md font-bold text-primary">École 221</div>
+<div class="hidden md:flex gap-8 items-center h-full">
+<a class="text-secondary hover:text-primary transition-colors font-body-md text-body-md" href="#">Dashboard</a>
+<a class="text-primary border-b-2 border-primary font-bold pb-1 font-body-md text-body-md" href="#">Courses</a>
+<a class="text-secondary hover:text-primary transition-colors font-body-md text-body-md" href="#">Schedule</a>
+<a class="text-secondary hover:text-primary transition-colors font-body-md text-body-md" href="#">Grades</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-secondary hover:bg-brand-red-light rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-secondary hover:bg-brand-red-light rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional student profile portrait, high-key studio lighting, neutral background, sharp focus, capturing a modern academic persona for a prestigious management school portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw0uMkgcUjG7HGCdYmgc9rHacReaWh_ZCvjm9Bm-HrIEWNpARshVMkZsrsoH5Onzoxkfd103fmxQ0AH5gooKGseZv7mIrTlc_5WqJdyiHBJFtdeFrr8FmFomCLzV_4InHNdTTnHT5T_yNlkYIX55KaV7RX0mUijaunNUTVbNp3K4fwkzPCy-W35mEp5d_jl-jE3zOTYSrLrZX-eHZkVooOyecID3IPkf0uTb8CU4zQMStppfuV9LIDS1QLw9VENp4WiUZxUU4T6EU"/>
+</div>
+</div>
+</nav>
+</header>
+<div class="max-w-max-width mx-auto flex">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 sticky top-16 py-8 px-4 gap-4 bg-surface-container-low border-r border-neutral-gray-200 overflow-y-auto custom-scrollbar">
+<div class="mb-6">
+<h2 class="font-slogan-accent text-slogan-accent text-brand-red-deep uppercase">Student Portal</h2>
+<p class="text-label-md font-label-md text-secondary">Academic Year 2023-24</p>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-secondary-container/50 transition-transform hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="school" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-label-md text-label-md">My Courses</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-secondary-container/50 transition-transform hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-secondary-container/50 transition-transform hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="grade">grade</span>
+<span class="font-label-md text-label-md">Grades</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-secondary-container/50 transition-transform hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+<div class="mt-8 p-4 bg-brand-red-light rounded-xl border border-primary/10">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="smart_toy">smart_toy</span>
+<span class="font-title-lg text-label-md font-bold">AI Tutor Assistant</span>
+</div>
+<p class="text-label-md text-on-surface-variant leading-tight mb-3">Besoin d'aide avec vos révisions ? Posez une question.</p>
+<button class="w-full py-2 bg-primary text-white text-label-md rounded font-semibold active:opacity-80 transition-opacity">Démarrer</button>
+</div>
+<div class="mt-auto pt-8 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-secondary-container/50 transition-transform hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-secondary-container/50 transition-transform hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 px-margin-desktop py-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Catalogue des Cours</h1>
+<p class="text-body-lg font-body-lg text-neutral-gray-600">Gérez votre parcours académique et explorez de nouvelles spécialités.</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 items-center w-full md:w-auto">
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-gray-600" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-white border border-neutral-gray-200 rounded-lg focus:outline-none focus:border-primary transition-colors text-body-md font-body-md" placeholder="Rechercher un cours..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 border border-neutral-gray-200 rounded-lg hover:bg-white transition-colors text-body-md font-body-md whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                        Filtres
+                    </button>
+</div>
+</div>
+<!-- Stats & Filters Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Grid (8 Columns) -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Tabs / Filter Chips -->
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-1.5 bg-primary text-white rounded-full font-label-md text-label-md">Tous les cours</button>
+<button class="px-4 py-1.5 bg-surface-container-high text-on-surface-variant hover:bg-brand-red-light rounded-full font-label-md text-label-md transition-colors">En cours (4)</button>
+<button class="px-4 py-1.5 bg-surface-container-high text-on-surface-variant hover:bg-brand-red-light rounded-full font-label-md text-label-md transition-colors">Terminés (12)</button>
+<button class="px-4 py-1.5 bg-surface-container-high text-on-surface-variant hover:bg-brand-red-light rounded-full font-label-md text-label-md transition-colors">Non démarrés</button>
+</div>
+<!-- Course Grid (Bento Style Variation) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Course Card 1: Active -->
+<div class="program-card bg-white border border-neutral-gray-200 rounded-xl overflow-hidden group">
+<div class="relative h-40">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist 3D abstract visualization of data structures and neural networks. Sophisticated lighting with red and white accents, reflecting a high-tech academic environment, macro photography style, extremely sharp detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0VorEKdIaEYrqZldRDrj5sT9wWDZXXRRopiH2_gyGwEBi3WyVbiDkTQT9_NpcXQXZsTkGZkOamsc4ZatQy4PppWeKzNEjTTudbieFv2KkZepc2NtpR8KwrCkvuWiS6Nki3Rdj_WfpmsYfjaKCZSUjA-H9wzWKNcOys1GEJusf33lRJ0vOUnm4MCAflsjGm8Ln4Waa-bj4xXrHn51xLXlhtoFCrOPYU5QowSE9-48ehkMPGN5qM7mj29R0JGeu_cSI6haFDhs142w"/>
+<div class="absolute top-4 left-4">
+<span class="px-2 py-1 bg-primary text-white text-[10px] font-bold uppercase rounded-sm">En Cours</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-on-surface leading-tight">Architecture logicielle avancée</h3>
+<span class="material-symbols-outlined text-primary" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="text-body-md font-body-md text-neutral-gray-600 line-clamp-2 mb-4">Étude des patterns microservices et de la scalabilité horizontale dans les environnements cloud modernes.</p>
+<div class="space-y-3">
+<div class="flex justify-between text-label-md font-label-md">
+<span class="text-neutral-gray-600">Progression</span>
+<span class="text-on-surface font-bold">65%</span>
+</div>
+<div class="w-full h-1.5 bg-neutral-gray-200 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 65%"></div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-secondary-container"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-secondary-container"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-secondary-container flex items-center justify-center text-[8px] font-bold">+12</div>
+</div>
+<a class="text-primary font-bold text-label-md hover:underline" href="#">[ Voir Plus ]</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 2: Active -->
+<div class="program-card bg-white border border-neutral-gray-200 rounded-xl overflow-hidden group">
+<div class="relative h-40">
+<img class="w-full h-full object-cover" data-alt="A futuristic minimalist interface design visualization for strategic management. Clean white surfaces with elegant red highlights, floating glass elements, cinematic lighting, corporate professional aesthetic, high resolution 8k." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBru3tJ5ppJ1au9Hc_aQ9k9nD8bLuCxfdNMp9fHnGwm_84zcs2RDZ73AGPt5N9FbdHcJzGcP6UUVDe1EnWAVe9o_0FENPZ3nhA97w9WwLvSHyBoFuu72AGk6gmNLk4fsP3W9hZx3fKDLjz60LsnjletSIH23MRxqkPWSsKUJBtD9x2Q7e4QyC391QY66vQNlTABXKZ75QScstCJiPlBxELJiUWtf9ZiyGGY55rTYdMQtLuCLHWqONFdXHGtG9fXXZMfI-Z74allon8"/>
+<div class="absolute top-4 left-4">
+<span class="px-2 py-1 bg-primary text-white text-[10px] font-bold uppercase rounded-sm">En Cours</span>
+</div>
+</div>
+<div class="p-5">
+<h3 class="font-title-lg text-title-lg text-on-surface leading-tight mb-2">Management Stratégique II</h3>
+<p class="text-body-md font-body-md text-neutral-gray-600 line-clamp-2 mb-4">Analyse des décisions d'entreprise dans un contexte globalisé et digital. Études de cas réels.</p>
+<div class="space-y-3">
+<div class="flex justify-between text-label-md font-label-md">
+<span class="text-neutral-gray-600">Progression</span>
+<span class="text-on-surface font-bold">40%</span>
+</div>
+<div class="w-full h-1.5 bg-neutral-gray-200 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 40%"></div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2 text-label-md font-label-md text-neutral-gray-600">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+                                            Prochain cours : Demain
+                                        </div>
+<a class="text-primary font-bold text-label-md hover:underline" href="#">[ Voir Plus ]</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 3: Completed -->
+<div class="program-card bg-white border border-neutral-gray-200 rounded-xl overflow-hidden group">
+<div class="relative h-40 grayscale group-hover:grayscale-0 transition-all duration-300">
+<img class="w-full h-full object-cover" data-alt="Close up of a premium mechanical watch interior, focus on gears and precision engineering. Monochrome silver and steel with a single red jewel, symbolizing technical mastery and precision, clean white studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqsjRaMWPZws_ytBSaYJmbcjHPlhC3ZknKRz6Xzp9_MBDQxOzQQ4-eQbVm2-oQZ9AxyqSCt_QkEKb4FCaPLqtCdJ6fgGwDJPHyjM_UXRDKHZtyhLsloKo2Rmi-Z-wVYOLyNLo63W1xOt6Mk7apBpl5VQvr-6AY4eLR6DR0qKBfl9-4ttcNAwbwVcKpcc2IHCA_vXL2n6ctmTVmeMOSTqTDPbeRz_VupJzLT3rAZKwaXK6DFjGqGnDsVgW4rW2FDKklnG8yl8D_l6k"/>
+<div class="absolute top-4 left-4">
+<span class="px-2 py-1 bg-success-green text-white text-[10px] font-bold uppercase rounded-sm">Terminé</span>
+</div>
+<div class="absolute inset-0 bg-white/20"></div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-on-surface leading-tight">Fondamentaux du DevOps</h3>
+<span class="material-symbols-outlined text-success-green" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="text-body-md font-body-md text-neutral-gray-600 line-clamp-2 mb-4">Mise en place de pipelines CI/CD automatisés et culture de collaboration développement/opérations.</p>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-1 text-label-md font-label-md text-on-surface">
+<span class="font-bold">Note finale: 17.5/20</span>
+</div>
+<a class="text-primary font-bold text-label-md hover:underline" href="#">[ Certificat ]</a>
+</div>
+</div>
+</div>
+<!-- Course Card 4: New -->
+<div class="program-card bg-white border border-neutral-gray-200 rounded-xl overflow-hidden group">
+<div class="relative h-40">
+<img class="w-full h-full object-cover" data-alt="Cybersecurity concept visualization. A dark crystalline lock glowing with soft red pulses on a pure white minimalist surface. Dramatic side lighting, shallow depth of field, high-tech luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFDrt_PA4X_qDt1rbI7fGNLuIUa1sW-9gl88InYzxmHi4xRUJT4iLn30fEwcGPrSSOHyNxPooEBOOvd6cIPOXiqXrSOhvPiHpfILerVvvPeCO8DzzyPRVev-znwKD7KCGf6omxcyTeh6D7KR5eefVdAH-vgbTsgM4JgdYl_W0fcvN2OmLb4HFVPEIwPbC3sWS8AQ_TqwU9VqeDXwrH3Yv3U1tYV5uhViGh2-0cstF1JP9F8r0IrVR1Uk5cwTS3nva5NfybpEYdgv4"/>
+<div class="absolute top-4 left-4">
+<span class="px-2 py-1 bg-neutral-gray-600 text-white text-[10px] font-bold uppercase rounded-sm">Nouveau</span>
+</div>
+</div>
+<div class="p-5">
+<h3 class="font-title-lg text-title-lg text-on-surface leading-tight mb-2">Sécurité des Systèmes d'Information</h3>
+<p class="text-body-md font-body-md text-neutral-gray-600 line-clamp-2 mb-4">Introduction à la cryptographie, l'audit de sécurité et la protection des données sensibles.</p>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2 text-label-md font-label-md text-neutral-gray-600">
+<span class="material-symbols-outlined text-[16px]" data-icon="star_rate" style="font-variation-settings: 'FILL' 1;">star_rate</span>
+                                        4.9 (240 avis)
+                                    </div>
+<button class="px-4 py-1.5 bg-white border border-primary text-primary font-bold text-label-md rounded hover:bg-brand-red-light transition-colors">S'inscrire</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Statistics (4 Columns) -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- Stats Card -->
+<div class="bg-white border border-neutral-gray-200 rounded-xl p-6">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-6">Réussite par catégorie</h2>
+<div class="space-y-6">
+<!-- Category 1 -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="text-label-md font-bold text-on-surface">Informatique &amp; Dév</span>
+<span class="text-label-md font-bold text-primary">88%</span>
+</div>
+<div class="w-full h-2 bg-neutral-gray-200 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 88%"></div>
+</div>
+<p class="text-[10px] text-neutral-gray-600 uppercase tracking-wider">8 cours complétés</p>
+</div>
+<!-- Category 2 -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="text-label-md font-bold text-on-surface">Management &amp; Business</span>
+<span class="text-label-md font-bold text-primary">72%</span>
+</div>
+<div class="w-full h-2 bg-neutral-gray-200 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 72%"></div>
+</div>
+<p class="text-[10px] text-neutral-gray-600 uppercase tracking-wider">4 cours complétés</p>
+</div>
+<!-- Category 3 -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="text-label-md font-bold text-on-surface">Soft Skills</span>
+<span class="text-label-md font-bold text-primary">95%</span>
+</div>
+<div class="w-full h-2 bg-neutral-gray-200 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 95%"></div>
+</div>
+<p class="text-[10px] text-neutral-gray-600 uppercase tracking-wider">3 cours complétés</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-neutral-gray-200">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-brand-red-light flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]" data-icon="emoji_events">emoji_events</span>
+</div>
+<div>
+<p class="font-bold text-title-lg text-on-surface">GPA: 3.8/4.0</p>
+<p class="text-label-md text-neutral-gray-600">Top 5% de la promotion</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Upcoming Deadlines -->
+<div class="bg-surface-container-low border border-neutral-gray-200 rounded-xl p-6">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-4">Échéances à venir</h2>
+<div class="space-y-4">
+<div class="flex gap-4 items-start">
+<div class="flex-shrink-0 w-10 h-10 bg-white border border-neutral-gray-200 rounded flex flex-col items-center justify-center">
+<span class="text-[10px] font-bold text-primary uppercase">Oct</span>
+<span class="text-title-lg leading-tight">24</span>
+</div>
+<div>
+<p class="font-bold text-body-md text-on-surface">Rendu Projet Architecture</p>
+<p class="text-label-md text-neutral-gray-600">Cours : Logicielle Avancée</p>
+</div>
+</div>
+<div class="flex gap-4 items-start opacity-70">
+<div class="flex-shrink-0 w-10 h-10 bg-white border border-neutral-gray-200 rounded flex flex-col items-center justify-center">
+<span class="text-[10px] font-bold text-secondary uppercase">Nov</span>
+<span class="text-title-lg leading-tight">02</span>
+</div>
+<div>
+<p class="font-bold text-body-md text-on-surface">Examen Mi-Trimestre</p>
+<p class="text-label-md text-neutral-gray-600">Cours : Stratégie II</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-neutral-gray-200 text-on-surface font-bold text-label-md rounded hover:bg-white transition-colors">Voir l'agenda complet</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer (Shared Component) -->
+<footer class="w-full mt-auto bg-surface-container-highest border-t border-neutral-gray-200">
+<div class="flex flex-col md:flex-row justify-between items-center py-8 px-margin-desktop max-w-max-width mx-auto">
+<div class="mb-4 md:mb-0">
+<span class="font-headline-md text-headline-md text-primary">École 221</span>
+<p class="text-label-md font-label-md text-on-surface-variant/70 mt-1">© 2024 École 221. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant/70 font-label-md text-label-md hover:text-primary transition-colors cursor-pointer" href="#">Support</a>
+<a class="text-on-surface-variant/70 font-label-md text-label-md hover:text-primary transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant/70 font-label-md text-label-md hover:text-primary transition-colors cursor-pointer" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<!-- Interactive script for demo -->
+<script>
+        document.querySelectorAll('.program-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Potential micro-interaction
+            });
+        });
+    </script>
+</body></html>
