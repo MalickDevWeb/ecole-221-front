@@ -1,4 +1,3 @@
-import React from 'react';
 
 export function StudentHomeworksPage() {
   return (
@@ -69,7 +68,7 @@ export function StudentHomeworksPage() {
       <div className="bg-white border border-neutral-gray-200 rounded-xl p-4 mb-8 flex flex-wrap items-center gap-4">
         <div className="flex-1 min-w-[200px] relative">
           <span translate="no" className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-gray-600 text-sm">filter_list</span>
-          <select className="w-full pl-10 pr-4 py-2 bg-transparent border-none focus:ring-0 text-body-md appearance-none cursor-pointer outline-none">
+          <select aria-label="Filtrer par cours" className="w-full pl-10 pr-4 py-2 bg-transparent border-none focus:ring-0 text-body-md appearance-none cursor-pointer outline-none">
             <option>Tous les cours</option>
             <option>Développement Fullstack</option>
             <option>Data Science</option>

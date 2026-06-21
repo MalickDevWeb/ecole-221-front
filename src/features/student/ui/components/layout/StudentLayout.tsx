@@ -69,7 +69,7 @@ export function StudentLayout() {
       </aside>
 
       {/* Main Content Canvas */}
-      <div className="flex-1 md:ml-64 bg-background min-h-screen pb-20 md:pb-0 flex flex-col">
+      <div className="flex-1 md:ml-64 bg-background min-h-screen pb-20 md:pb-0 flex flex-col min-w-0 max-w-[100vw] overflow-x-hidden">
         {/* Top Navigation Bar */}
         <header className="w-full top-0 sticky z-40 bg-surface border-b border-neutral-gray-200">
           <div className="flex justify-between items-center px-4 md:px-8 max-w-[1280px] mx-auto h-16">
