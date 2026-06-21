@@ -161,7 +161,6 @@ export function StudentSchedulePage() {
           <div className="border-r border-neutral-gray-200 flex items-start justify-center pt-2 text-label-md text-secondary font-bold">17:00</div>
           {[0,1,2,3,4].map(i => <div key={i} className="border-r border-b border-neutral-gray-200 p-1"></div>)}
         </div>
-        </div>
       </div>
 
       {/* Mobile Simplified Schedule List View */}
